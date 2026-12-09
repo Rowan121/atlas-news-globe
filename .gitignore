@@ -1,0 +1,10 @@
+node_modules/
+ui/dist/
+ui/public/data/
+.cache/
+__pycache__/
+.venv/
+*.pyc
+.env
+.env.*
+.DS_Store

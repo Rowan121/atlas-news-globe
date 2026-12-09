@@ -1,0 +1,704 @@
+{
+  "BULGARIA:Novini.bg": [
+    "novini.bg"
+  ],
+  "BULGARIA:Petel.bg": [
+    "petel.bg"
+  ],
+  "BULGARIA:Dnes.bg": [
+    "dnes.bg"
+  ],
+  "BULGARIA:Dir.bg": [
+    "dir.bg"
+  ],
+  "BULGARIA:Blitz.bg": [
+    "blitz.bg"
+  ],
+  "CROATIA:Index.hr": [
+    "index.hr"
+  ],
+  "CROATIA:Net.hr": [
+    "net.hr"
+  ],
+  "CROATIA:Tportal.hr": [
+    "tportal.hr"
+  ],
+  "CROATIA:Dnevno.hr": [
+    "dnevno.hr"
+  ],
+  "CROATIA:Telegram.hr": [
+    "telegram.hr"
+  ],
+  "CROATIA:Direktno.hr": [
+    "direktno.hr"
+  ],
+  "CROATIA:Express.24sata.hr": [
+    "express.24sata.hr"
+  ],
+  "CZECH REPUBLIC:iDnes.cz": [
+    "idnes.cz"
+  ],
+  "CZECH REPUBLIC:Novinky.cz": [
+    "novinky.cz"
+  ],
+  "CZECH REPUBLIC:Aktualne.cz": [
+    "aktualne.cz"
+  ],
+  "CZECH REPUBLIC:CNN.iprima.cz": [
+    "cnn.iprima.cz"
+  ],
+  "CZECH REPUBLIC:TN.cz": [
+    "tn.cz"
+  ],
+  "CZECH REPUBLIC:Denik.cz": [
+    "denik.cz"
+  ],
+  "CZECH REPUBLIC:Blesk.cz": [
+    "blesk.cz"
+  ],
+  "CZECH REPUBLIC:iRozhlas.cz": [
+    "irozhlas.cz"
+  ],
+  "CZECH REPUBLIC:DenikN.cz": [
+    "denikn.cz"
+  ],
+  "CZECH REPUBLIC:Super.cz": [
+    "super.cz"
+  ],
+  "CZECH REPUBLIC:Parlamentnilisty.cz": [
+    "parlamentnilisty.cz"
+  ],
+  "CZECH REPUBLIC:Extra.cz": [
+    "extra.cz"
+  ],
+  "CZECH REPUBLIC:Lidovky.cz": [
+    "lidovky.cz"
+  ],
+  "CZECH REPUBLIC:Forum24.cz": [
+    "forum24.cz"
+  ],
+  "GERMANY:n-tv.de": [
+    "n-tv.de"
+  ],
+  "GERMANY:Bild.de": [
+    "bild.de"
+  ],
+  "GERMANY:Web.de": [
+    "web.de"
+  ],
+  "GERMANY:Welt.de": [
+    "welt.de"
+  ],
+  "GERMANY:Sueddeutsche.de": [
+    "sueddeutsche.de"
+  ],
+  "GERMANY:FAZ.NET": [
+    "faz.net"
+  ],
+  "GREECE:Newsbomb.gr": [
+    "newsbomb.gr"
+  ],
+  "GREECE:In.gr": [
+    "in.gr"
+  ],
+  "GREECE:News247.gr": [
+    "news247.gr"
+  ],
+  "GREECE:Newsit.gr": [
+    "newsit.gr"
+  ],
+  "GREECE:Iefimerida.gr": [
+    "iefimerida.gr"
+  ],
+  "GREECE:Lifo.gr": [
+    "lifo.gr"
+  ],
+  "GREECE:Newsbeast.gr": [
+    "newsbeast.gr"
+  ],
+  "GREECE:Zougla.gr": [
+    "zougla.gr"
+  ],
+  "GREECE:Mixanitouxronou.gr": [
+    "mixanitouxronou.gr"
+  ],
+  "GREECE:Capital.gr": [
+    "capital.gr"
+  ],
+  "HUNGARY:telex.hu": [
+    "telex.hu"
+  ],
+  "HUNGARY:24.hu": [
+    "24.hu"
+  ],
+  "HUNGARY:444.hu": [
+    "444.hu"
+  ],
+  "HUNGARY:index.hu": [
+    "index.hu"
+  ],
+  "HUNGARY:rtl.hu": [
+    "rtl.hu"
+  ],
+  "HUNGARY:hvg.hu": [
+    "hvg.hu"
+  ],
+  "HUNGARY:origo.hu": [
+    "origo.hu"
+  ],
+  "HUNGARY:atv.hu": [
+    "atv.hu"
+  ],
+  "HUNGARY:tenyek.hu": [
+    "tenyek.hu"
+  ],
+  "HUNGARY:portfolio.hu": [
+    "portfolio.hu"
+  ],
+  "HUNGARY:blikk.hu": [
+    "blikk.hu"
+  ],
+  "HUNGARY:hírtv.hu": [
+    "hírtv.hu"
+  ],
+  "HUNGARY:atlatszo.hu": [
+    "atlatszo.hu"
+  ],
+  "IRELAND:TheJournal.ie": [
+    "thejournal.ie"
+  ],
+  "IRELAND:BreakingNews.ie": [
+    "breakingnews.ie"
+  ],
+  "IRELAND:Dublinlive.ie": [
+    "dublinlive.ie"
+  ],
+  "ITALY:IlPost.it": [
+    "ilpost.it"
+  ],
+  "NETHERLANDS:NU.nl": [
+    "nu.nl"
+  ],
+  "NETHERLANDS:Indebuurt.nl": [
+    "indebuurt.nl"
+  ],
+  "NORWAY:Nettavisen.no": [
+    "nettavisen.no"
+  ],
+  "POLAND:Onet.pl": [
+    "onet.pl"
+  ],
+  "POLAND:WP.pl": [
+    "wp.pl"
+  ],
+  "POLAND:TVN24.pl": [
+    "tvn24.pl"
+  ],
+  "POLAND:Interia.pl": [
+    "interia.pl"
+  ],
+  "POLAND:RMF24.pl": [
+    "rmf24.pl"
+  ],
+  "POLAND:TVP.info": [
+    "tvp.info"
+  ],
+  "POLAND:Fakt.pl": [
+    "fakt.pl"
+  ],
+  "POLAND:Polsatnews.pl": [
+    "polsatnews.pl"
+  ],
+  "POLAND:Gazeta.pl": [
+    "gazeta.pl"
+  ],
+  "POLAND:Radiozet.pl": [
+    "radiozet.pl"
+  ],
+  "POLAND:NaszeMiasto.pl": [
+    "naszemiasto.pl"
+  ],
+  "POLAND:Newsweek.pl": [
+    "newsweek.pl"
+  ],
+  "POLAND:Polityka.pl": [
+    "polityka.pl"
+  ],
+  "ROMANIA:Stiripesurse.ro": [
+    "stiripesurse.ro"
+  ],
+  "ROMANIA:Ziare.com": [
+    "ziare.com"
+  ],
+  "ROMANIA:Jurnalul.ro": [
+    "jurnalul.ro"
+  ],
+  "SERBIA:Telegraf.rs": [
+    "telegraf.rs"
+  ],
+  "SERBIA:Mondo.rs": [
+    "mondo.rs"
+  ],
+  "SERBIA:sd.rs": [
+    "sd.rs"
+  ],
+  "SERBIA:juznevesti.com": [
+    "juznevesti.com"
+  ],
+  "SLOVAKIA:aktuality.sk": [
+    "aktuality.sk"
+  ],
+  "SLOVAKIA:topky.sk": [
+    "topky.sk"
+  ],
+  "SLOVAKIA:tvnoviny.sk": [
+    "tvnoviny.sk"
+  ],
+  "SLOVAKIA:sme.sk": [
+    "sme.sk"
+  ],
+  "SLOVAKIA:refresher.sk": [
+    "refresher.sk"
+  ],
+  "SLOVAKIA:ta3.com": [
+    "ta3.com"
+  ],
+  "SLOVAKIA:cas.sk": [
+    "cas.sk"
+  ],
+  "SLOVAKIA:pravda.sk": [
+    "pravda.sk"
+  ],
+  "SLOVAKIA:dennikn.sk": [
+    "dennikn.sk"
+  ],
+  "SLOVAKIA:startitup.sk": [
+    "startitup.sk"
+  ],
+  "SLOVAKIA:noviny.sk": [
+    "noviny.sk"
+  ],
+  "SLOVAKIA:spravy.stvr.sk": [
+    "spravy.stvr.sk"
+  ],
+  "SLOVAKIA:pluska.sk": [
+    "pluska.sk"
+  ],
+  "SLOVAKIA:hnonline.sk": [
+    "hnonline.sk"
+  ],
+  "SLOVAKIA:360tka.sk": [
+    "360tka.sk"
+  ],
+  "SLOVAKIA:dnes24.sk": [
+    "dnes24.sk"
+  ],
+  "SPAIN:elDiario.es": [
+    "eldiario.es"
+  ],
+  "SWEDEN:CNN.com": [
+    "cnn.com"
+  ],
+  "TURKEY:Sondakika.com": [
+    "sondakika.com"
+  ],
+  "TURKEY:Ensonhaber.com": [
+    "ensonhaber.com"
+  ],
+  "TURKEY:Haberler.com": [
+    "haberler.com"
+  ],
+  "TURKEY:Onedio.com": [
+    "onedio.com"
+  ],
+  "BBC News online": [
+    "bbc.co.uk",
+    "bbc.com"
+  ],
+  "CNN online": [
+    "cnn.com",
+    "edition.cnn.com"
+  ],
+  "CNN.com": [
+    "cnn.com",
+    "edition.cnn.com"
+  ],
+  "Guardian online": [
+    "theguardian.com"
+  ],
+  "UNITED KINGDOM:Sky News online": [
+    "news.sky.com"
+  ],
+  "IRELAND:Sky News online": [
+    "news.sky.com"
+  ],
+  "New York Times online": [
+    "nytimes.com"
+  ],
+  "MailOnline": [
+    "dailymail.co.uk"
+  ],
+  "Al Jazeera online": [
+    "aljazeera.com",
+    "aljazeera.net"
+  ],
+  "Bloomberg": [
+    "bloomberg.com"
+  ],
+  "Financial Times online": [
+    "ft.com"
+  ],
+  "GB News online": [
+    "gbnews.com"
+  ],
+  "Telegraph online": [
+    "telegraph.co.uk"
+  ],
+  "ITV News online": [
+    "itv.com"
+  ],
+  "The Times online": [
+    "thetimes.com",
+    "thetimes.co.uk"
+  ],
+  "Sun online": [
+    "thesun.co.uk"
+  ],
+  "UNITED KINGDOM:Metro online": [
+    "metro.co.uk"
+  ],
+  "The Lad Bible News": [
+    "ladbible.com"
+  ],
+  "ORF News online": [
+    "orf.at",
+    "news.orf.at"
+  ],
+  "Kronen Zeitung online": [
+    "krone.at"
+  ],
+  "Der Standard online": [
+    "derstandard.at"
+  ],
+  "Heute online": [
+    "heute.at"
+  ],
+  "Kleine Zeitung online": [
+    "kleinezeitung.at"
+  ],
+  "Kurier online": [
+    "kurier.at"
+  ],
+  "Die Presse online": [
+    "diepresse.com"
+  ],
+  "OÖ Nachrichten online": [
+    "nachrichten.at"
+  ],
+  "BULGARIA:Dnevnik online": [
+    "dnevnik.bg"
+  ],
+  "CROATIA:Dnevnik online": [
+    "dnevnik.hr"
+  ],
+  "24sata online": [
+    "24sata.hr"
+  ],
+  "Czech TV News online (Ct24.cz)": [
+    "ct24.ceskatelevize.cz"
+  ],
+  "Seznam Zpravy": [
+    "seznamzpravy.cz"
+  ],
+  "DR News online": [
+    "dr.dk"
+  ],
+  "DENMARK:TV2 News online": [
+    "tv2.dk",
+    "nyheder.tv2.dk"
+  ],
+  "Politiken online": [
+    "politiken.dk"
+  ],
+  "Ekstra Bladet online": [
+    "ekstrabladet.dk"
+  ],
+  "Berlingske online": [
+    "berlingske.dk"
+  ],
+  "Zetland": [
+    "zetland.dk"
+  ],
+  "Yle News online (incl. news via Areena)": [
+    "yle.fi"
+  ],
+  "Helsingin Sanomat online": [
+    "hs.fi"
+  ],
+  "Ilta-Sanomat online": [
+    "is.fi"
+  ],
+  "Iltalehti online": [
+    "iltalehti.fi"
+  ],
+  "20 minutes online": [
+    "20minutes.fr"
+  ],
+  "Le Monde online": [
+    "lemonde.fr"
+  ],
+  "Le Parisien online": [
+    "leparisien.fr"
+  ],
+  "BFM TV online": [
+    "bfmtv.com"
+  ],
+  "France Info (public broadcaster)": [
+    "franceinfo.fr",
+    "francetvinfo.fr"
+  ],
+  "CNews online": [
+    "cnews.fr"
+  ],
+  "Médiapart online": [
+    "mediapart.fr"
+  ],
+  "Le Figaro online": [
+    "lefigaro.fr"
+  ],
+  "Ouest France online": [
+    "ouest-france.fr"
+  ],
+  "TF1 News online": [
+    "tf1info.fr"
+  ],
+  "ARD News online (tagesschau.de, etc.)": [
+    "tagesschau.de"
+  ],
+  "t-online": [
+    "t-online.de"
+  ],
+  "Spiegel online": [
+    "spiegel.de"
+  ],
+  "Focus online": [
+    "focus.de"
+  ],
+  "ZEIT online": [
+    "zeit.de"
+  ],
+  "Sueddeutsche.de": [
+    "sueddeutsche.de"
+  ],
+  "GREECE:CNN Greece (CNN.gr)": [
+    "cnn.gr"
+  ],
+  "Proto Thema online": [
+    "protothema.gr"
+  ],
+  "Kathimerini online": [
+    "kathimerini.gr",
+    "ekathimerini.com"
+  ],
+  "RTÉ News online": [
+    "rte.ie"
+  ],
+  "Irish Independent online": [
+    "independent.ie"
+  ],
+  "The Irish Times online": [
+    "irishtimes.com"
+  ],
+  "Irish Examiner online": [
+    "irishexaminer.com"
+  ],
+  "ANSA online": [
+    "ansa.it"
+  ],
+  "La Repubblica online": [
+    "repubblica.it"
+  ],
+  "Rai News online": [
+    "rainews.it"
+  ],
+  "Il Corriere della Sera online": [
+    "corriere.it"
+  ],
+  "SkyTg24 online": [
+    "tg24.sky.it"
+  ],
+  "Il Fatto Quotidiano online": [
+    "ilfattoquotidiano.it"
+  ],
+  "Il Sole 24 Ore online": [
+    "ilsole24ore.com"
+  ],
+  "Fanpage": [
+    "fanpage.it"
+  ],
+  "NOS Nieuws online": [
+    "nos.nl"
+  ],
+  "NRC online": [
+    "nrc.nl"
+  ],
+  "De Telegraaf online": [
+    "telegraaf.nl"
+  ],
+  "Algemeen Dagblad (AD) online": [
+    "ad.nl"
+  ],
+  "VG Nett": [
+    "vg.no"
+  ],
+  "NRK News online": [
+    "nrk.no"
+  ],
+  "NORWAY:TV2 News online": [
+    "tv2.no"
+  ],
+  "Dagbladet online": [
+    "dagbladet.no"
+  ],
+  "Aftenposten online": [
+    "aftenposten.no"
+  ],
+  "NORWAY:ABC News online": [
+    "abcnyheter.no"
+  ],
+  "Dagens Næringsliv (DN) online": [
+    "dn.no"
+  ],
+  "Dagsavisen online": [
+    "dagsavisen.no"
+  ],
+  "Notícias ao Minuto": [
+    "noticiasaominuto.com"
+  ],
+  "Correio da Manhã online": [
+    "cmjornal.pt"
+  ],
+  "CNN Portugal online": [
+    "cnnportugal.iol.pt"
+  ],
+  "Jornal de Notícias online": [
+    "jn.pt"
+  ],
+  "Observador": [
+    "observador.pt"
+  ],
+  "RTP News online": [
+    "rtp.pt"
+  ],
+  "Expresso online": [
+    "expresso.pt"
+  ],
+  "Público online": [
+    "publico.pt"
+  ],
+  "Diário de Notícias online": [
+    "dn.pt"
+  ],
+  "A Bola (abola.pt)": [
+    "abola.pt"
+  ],
+  "Pro TV News online": [
+    "stirileprotv.ro"
+  ],
+  "Digi24 online": [
+    "digi24.ro"
+  ],
+  "Libertatea online": [
+    "libertatea.ro"
+  ],
+  "HotNews": [
+    "hotnews.ro"
+  ],
+  "Recorder": [
+    "recorder.ro"
+  ],
+  "Mediafax": [
+    "mediafax.ro"
+  ],
+  "SERBIA:N1 online": [
+    "n1info.rs"
+  ],
+  "CROATIA:N1 online": [
+    "n1info.hr"
+  ],
+  "Blic online": [
+    "blic.rs"
+  ],
+  "Danas online": [
+    "danas.rs"
+  ],
+  "Kurir online": [
+    "kurir.rs"
+  ],
+  "SPAIN:El País online": [
+    "elpais.com"
+  ],
+  "El Mundo online": [
+    "elmundo.es"
+  ],
+  "20 Minutos online": [
+    "20minutos.es"
+  ],
+  "RTVE online": [
+    "rtve.es"
+  ],
+  "OKDiario": [
+    "okdiario.com"
+  ],
+  "Marca online": [
+    "marca.com"
+  ],
+  "El Confidencial": [
+    "elconfidencial.com"
+  ],
+  "El Español": [
+    "elespanol.com"
+  ],
+  "La Vanguardia online": [
+    "lavanguardia.com"
+  ],
+  "SPAIN:ABC online": [
+    "abc.es"
+  ],
+  "Aftonbladet online": [
+    "aftonbladet.se"
+  ],
+  "SVT News online": [
+    "svt.se"
+  ],
+  "Expressen online": [
+    "expressen.se"
+  ],
+  "TV4 News online": [
+    "tv4.se"
+  ],
+  "Dagens Nyheter online": [
+    "dn.se"
+  ],
+  "Svenska Dagbladet online": [
+    "svd.se"
+  ],
+  "Dagens Industri online": [
+    "di.se"
+  ],
+  "Sözcü online": [
+    "sozcu.com.tr"
+  ],
+  "CNN Türk online": [
+    "cnnturk.com"
+  ],
+  "Hürriyet online": [
+    "hurriyet.com.tr"
+  ],
+  "TRT News online": [
+    "trthaber.com"
+  ],
+  "Cumhuriyet online": [
+    "cumhuriyet.com.tr"
+  ]
+}

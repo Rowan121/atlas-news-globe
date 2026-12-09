@@ -1,0 +1,120 @@
+{
+  "GBR": {
+    "people": 49100000,
+    "sourceUrl": "https://www.ofcom.org.uk/siteassets/resources/documents/research-and-data/online-research/online-nation/2025/online-nations-report-2025.pdf#page=12",
+    "method": "49.1 million UK adults online in May 2025, measured by Ofcom/Ipsos iris."
+  },
+  "USA": {
+    "people": 261670604,
+    "sourceUrl": "https://www.pewresearch.org/fact-sheet/internet-broadband/",
+    "populationSource": "https://www2.census.gov/programs-surveys/popest/tables/2020-2025/state/detail/SCPRC-EST2025-18%2BPOP.xlsx",
+    "method": "97% of US adults online (Pew, 2026), applied to the Census Bureau’s July 2025 count of 269,763,509 residents aged 18+."
+  },
+  "AUS": {
+    "people": 21272000,
+    "sourceUrl": "https://iris-au.ipsos.com/ipsos-iris-moving-to-18-measurement/",
+    "method": "21.272 million Australian adults in the July 2026 Ipsos iris digital audience universe."
+  },
+  "IRL": {
+    "people": 3986768,
+    "sourceUrl": "https://data.cso.ie/table/ICA76",
+    "populationSource": "https://data.cso.ie/table/PEA11",
+    "method": "2025 CSO internet use in the last three months by age, applied to April 2025 adult population counts. Ages 18–29 use the 16–29 rate."
+  },
+  "FRA": {
+    "people": 49918096,
+    "sourceUrl": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/09/SR_25.09_global-internet-usage_topline.pdf#page=2",
+    "populationSource": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/demo_pjan?lang=en&time=2025&sex=T&unit=NR&geo=FR",
+    "method": "91% estimated online (Pew Spring 2025 Q105), applied to 54,855,050 residents aged 18+ (Eurostat, January 2025)."
+  },
+  "DEU": {
+    "people": 64729951,
+    "sourceUrl": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/09/SR_25.09_global-internet-usage_topline.pdf#page=2",
+    "populationSource": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/demo_pjan?lang=en&time=2025&sex=T&unit=NR&geo=DE",
+    "method": "93% estimated online (Pew Spring 2025 Q105), applied to 69,602,098 residents aged 18+ (Eurostat, January 2025)."
+  },
+  "GRC": {
+    "people": 8008779,
+    "sourceUrl": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/09/SR_25.09_global-internet-usage_topline.pdf#page=2",
+    "populationSource": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/demo_pjan?lang=en&time=2025&sex=T&unit=NR&geo=EL",
+    "method": "92% estimated online (Pew Spring 2025 Q105), applied to 8,705,195 residents aged 18+ (Eurostat, January 2025)."
+  },
+  "HUN": {
+    "people": 6932834,
+    "sourceUrl": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/09/SR_25.09_global-internet-usage_topline.pdf#page=2",
+    "populationSource": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/demo_pjan?lang=en&time=2025&sex=T&unit=NR&geo=HU",
+    "method": "88% estimated online (Pew Spring 2025 Q105), applied to 7,878,221 residents aged 18+ (Eurostat, January 2025)."
+  },
+  "ITA": {
+    "people": 44657941,
+    "sourceUrl": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/09/SR_25.09_global-internet-usage_topline.pdf#page=2",
+    "populationSource": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/demo_pjan?lang=en&time=2025&sex=T&unit=NR&geo=IT",
+    "method": "89% estimated online (Pew Spring 2025 Q105), applied to 50,177,462 residents aged 18+ (Eurostat, January 2025)."
+  },
+  "NLD": {
+    "people": 14160789,
+    "sourceUrl": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/09/SR_25.09_global-internet-usage_topline.pdf#page=2",
+    "populationSource": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/demo_pjan?lang=en&time=2025&sex=T&unit=NR&geo=NL",
+    "method": "96% estimated online (Pew Spring 2025 Q105), applied to 14,750,822 residents aged 18+ (Eurostat, January 2025)."
+  },
+  "POL": {
+    "people": 27220854,
+    "sourceUrl": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/09/SR_25.09_global-internet-usage_topline.pdf#page=2",
+    "populationSource": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/demo_pjan?lang=en&time=2025&sex=T&unit=NR&geo=PL",
+    "method": "91% estimated online (Pew Spring 2025 Q105), applied to 29,913,026 residents aged 18+ (Eurostat, January 2025)."
+  },
+  "ESP": {
+    "people": 37873964,
+    "sourceUrl": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/09/SR_25.09_global-internet-usage_topline.pdf#page=2",
+    "populationSource": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/demo_pjan?lang=en&time=2025&sex=T&unit=NR&geo=ES",
+    "method": "92% estimated online (Pew Spring 2025 Q105), applied to 41,167,352 residents aged 18+ (Eurostat, January 2025)."
+  },
+  "SWE": {
+    "people": 8094571,
+    "sourceUrl": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/09/SR_25.09_global-internet-usage_topline.pdf#page=2",
+    "populationSource": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/demo_pjan?lang=en&time=2025&sex=T&unit=NR&geo=SE",
+    "method": "96% estimated online (Pew Spring 2025 Q105), applied to 8,431,845 residents aged 18+ (Eurostat, January 2025)."
+  },
+  "JPN": {
+    "people": 91089459,
+    "sourceUrl": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/09/SR_25.09_global-internet-usage_topline.pdf#page=2",
+    "populationSource": "https://population.un.org/wpp/assets/Excel%20Files/1_Indicator%20(Standard)/CSV_FILES/WPP2024_PopulationBySingleAgeSex_Medium_2024-2100.csv.gz",
+    "method": "86% estimated online (Pew Spring 2025 Q105), applied to 105,917,976 adults in the UN World Population Prospects 2024 medium projection for 2025, ages 18 through 100+."
+  },
+  "KOR": {
+    "people": 41864032,
+    "sourceUrl": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/09/SR_25.09_global-internet-usage_topline.pdf#page=2",
+    "populationSource": "https://population.un.org/wpp/assets/Excel%20Files/1_Indicator%20(Standard)/CSV_FILES/WPP2024_PopulationBySingleAgeSex_Medium_2024-2100.csv.gz",
+    "method": "93% estimated online (Pew Spring 2025 Q105), applied to 45,015,088 adults in the UN World Population Prospects 2024 medium projection for 2025, ages 18 through 100+."
+  },
+  "ARG": {
+    "people": 31305322,
+    "sourceUrl": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/09/SR_25.09_global-internet-usage_topline.pdf#page=2",
+    "populationSource": "https://population.un.org/wpp/assets/Excel%20Files/1_Indicator%20(Standard)/CSV_FILES/WPP2024_PopulationBySingleAgeSex_Medium_2024-2100.csv.gz",
+    "method": "92% estimated online (Pew Spring 2025 Q105), applied to 34,027,524 adults in the UN World Population Prospects 2024 medium projection for 2025, ages 18 through 100+."
+  },
+  "BRA": {
+    "people": 149810326,
+    "sourceUrl": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/09/SR_25.09_global-internet-usage_topline.pdf#page=2",
+    "populationSource": "https://population.un.org/wpp/assets/Excel%20Files/1_Indicator%20(Standard)/CSV_FILES/WPP2024_PopulationBySingleAgeSex_Medium_2024-2100.csv.gz",
+    "method": "92% estimated online (Pew Spring 2025 Q105), applied to 162,837,311 adults in the UN World Population Prospects 2024 medium projection for 2025, ages 18 through 100+."
+  },
+  "MEX": {
+    "people": 77567111,
+    "sourceUrl": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/09/SR_25.09_global-internet-usage_topline.pdf#page=2",
+    "populationSource": "https://population.un.org/wpp/assets/Excel%20Files/1_Indicator%20(Standard)/CSV_FILES/WPP2024_PopulationBySingleAgeSex_Medium_2024-2100.csv.gz",
+    "method": "83% estimated online (Pew Spring 2025 Q105), applied to 93,454,351 adults in the UN World Population Prospects 2024 medium projection for 2025, ages 18 through 100+."
+  },
+  "IDN": {
+    "people": 165802584,
+    "sourceUrl": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/09/SR_25.09_global-internet-usage_topline.pdf#page=2",
+    "populationSource": "https://population.un.org/wpp/assets/Excel%20Files/1_Indicator%20(Standard)/CSV_FILES/WPP2024_PopulationBySingleAgeSex_Medium_2024-2100.csv.gz",
+    "method": "82% estimated online (Pew Spring 2025 Q105), applied to 202,198,273 adults in the UN World Population Prospects 2024 medium projection for 2025, ages 18 through 100+."
+  },
+  "TUR": {
+    "people": 57538466,
+    "sourceUrl": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/09/SR_25.09_global-internet-usage_topline.pdf#page=2",
+    "populationSource": "https://population.un.org/wpp/assets/Excel%20Files/1_Indicator%20(Standard)/CSV_FILES/WPP2024_PopulationBySingleAgeSex_Medium_2024-2100.csv.gz",
+    "method": "88% estimated online (Pew Spring 2025 Q105), applied to 65,384,620 adults in the UN World Population Prospects 2024 medium projection for 2025, ages 18 through 100+."
+  }
+}

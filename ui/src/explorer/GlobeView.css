@@ -1,0 +1,92 @@
+.atlas-globe {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  background: #f5f6f7;
+  isolation: isolate;
+}
+
+.atlas-globe-canvas { position: absolute; inset: 0; }
+.atlas-globe-canvas .maplibregl-canvas:focus-visible { outline: 2px solid #d25b36; outline-offset: -4px; }
+.atlas-globe-canvas .maplibregl-canvas-container { cursor: grab; }
+.atlas-globe-canvas .maplibregl-canvas-container.maplibregl-interactive:active { cursor: grabbing; }
+
+/* The preview follows the pointer; clicks continue through to the country. */
+.atlas-globe-tooltip {
+  position: absolute;
+  z-index: 4;
+  pointer-events: none;
+  box-sizing: border-box;
+  padding: 11px 14px 12px;
+  border: 1px solid #b9c4c3;
+  border-radius: 4px;
+  background: #fff;
+  color: #1e2b2a;
+  box-shadow: 0 4px 16px #213c3a18;
+}
+.atlas-hover-country { display: flex; align-items: center; gap: 9px; font-size: 19px; line-height: 1.35; font-weight: 600; }
+.atlas-hover-empty { display: block; margin: 4px 0 0; color: #52625f; font-size: 12px; line-height: 1.45; }
+
+.atlas-globe-status {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 28px;
+  text-align: center;
+  font-size: 16px;
+  line-height: 1.5;
+  color: #53606d;
+  pointer-events: none;
+}
+.atlas-globe-status > span { width: 7px; height: 7px; border-radius: 50%; background: #d25b36; animation: atlas-globe-load 1s ease-in-out infinite alternate; }
+.atlas-globe-error { color: #475461; background: #f5f6f7; }
+@keyframes atlas-globe-load { to { opacity: 0.25; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .atlas-globe-status > span { animation: none; }
+}
+
+@media (hover: none) { .atlas-globe-tooltip { display: none; } }
+
+/* The tall columns use the actual WebGL bar geometry. These sparks mark their
+   locations even when the viewer is looking straight down on the extrusion. */
+.atlas-country-beacon {
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+.atlas-country-beacon::before {
+  content: '';
+  position: absolute;
+  bottom: -6px;
+  left: -14px;
+  width: 28px;
+  height: 82px;
+  background: radial-gradient(ellipse closest-side, #fffaafed, #ffb33a9e 32%, #f9a62f42 65%, transparent);
+  transform: skewX(-3deg);
+}
+.atlas-country-beacon i {
+  position: absolute;
+  bottom: 0;
+  left: -2px;
+  width: 4px;
+  height: 5px;
+  border-radius: 50%;
+  background: #fffbd5;
+  box-shadow: 0 0 3px 1px #ffc658, 0 0 8px 2px #e88825;
+  animation: atlas-country-spark 1.5s ease-out infinite;
+}
+@keyframes atlas-country-spark {
+  0% { transform: translate(0, 0) scale(.55); opacity: 0 }
+  16% { opacity: 1 }
+  75% { opacity: .95 }
+  100% { transform: translate(var(--drift), -104px) scale(.65); opacity: 0 }
+}
+@media (prefers-reduced-motion: reduce) {
+  .atlas-country-beacon i { display: none; animation: none }
+}

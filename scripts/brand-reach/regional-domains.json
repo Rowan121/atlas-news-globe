@@ -1,0 +1,765 @@
+{
+  "UNITED STATES:Fox News online": [
+    "foxnews.com"
+  ],
+  "UNITED STATES:New York Times online": [
+    "nytimes.com"
+  ],
+  "UNITED STATES:Politico": [
+    "politico.com"
+  ],
+  "UNITED STATES:ABC News online": [
+    "abcnews.go.com",
+    "abcnews.com"
+  ],
+  "UNITED STATES:NBC News online": [
+    "nbcnews.com"
+  ],
+  "UNITED STATES:NPR News online": [
+    "npr.org"
+  ],
+  "UNITED STATES:Washington Post online": [
+    "washingtonpost.com"
+  ],
+  "UNITED STATES:CBS News online": [
+    "cbsnews.com"
+  ],
+  "UNITED STATES:USA Today online": [
+    "usatoday.com"
+  ],
+  "ARGENTINA:Infobae": [
+    "infobae.com"
+  ],
+  "ARGENTINA:TN online": [
+    "tn.com.ar"
+  ],
+  "ARGENTINA:La Nación online": [
+    "lanacion.com.ar"
+  ],
+  "ARGENTINA:Clarín online": [
+    "clarin.com"
+  ],
+  "ARGENTINA:A24 online": [
+    "a24.com"
+  ],
+  "ARGENTINA:Olé": [
+    "ole.com.ar"
+  ],
+  "ARGENTINA:Minuto Uno": [
+    "minutouno.com"
+  ],
+  "ARGENTINA:Página/12": [
+    "pagina12.com.ar"
+  ],
+  "ARGENTINA:El Destape Web (Eldestapeweb.com)": [
+    "eldestapeweb.com"
+  ],
+  "ARGENTINA:Cadena 3 online": [
+    "cadena3.com"
+  ],
+  "ARGENTINA:La Voz": [
+    "lavoz.com.ar"
+  ],
+  "BRAZIL:Globo News online (incl. G1)": [
+    "g1.globo.com"
+  ],
+  "BRAZIL:UOL": [
+    "uol.com.br"
+  ],
+  "BRAZIL:O Globo online": [
+    "oglobo.globo.com"
+  ],
+  "BRAZIL:Record News online (incl. R7.com)": [
+    "r7.com"
+  ],
+  "BRAZIL:Metrópoles.com": [
+    "metropoles.com"
+  ],
+  "BRAZIL:CNN Brasil online": [
+    "cnnbrasil.com.br"
+  ],
+  "BRAZIL:Band News online": [
+    "band.com.br"
+  ],
+  "BRAZIL:Folha de S. Paulo online": [
+    "folha.uol.com.br"
+  ],
+  "BRAZIL:Terra.com.br": [
+    "terra.com.br"
+  ],
+  "BRAZIL:Jovem Pan News online": [
+    "jovempan.com.br"
+  ],
+  "CHILE:Meganoticias (Mega) online": [
+    "meganoticias.cl"
+  ],
+  "CHILE:24 Horas (TVN) online": [
+    "24horas.cl"
+  ],
+  "CHILE:Bío Bío Chile online": [
+    "biobiochile.cl"
+  ],
+  "CHILE:Chilevisión News (CHV) online": [
+    "chvnoticias.cl"
+  ],
+  "CHILE:T13.cl": [
+    "t13.cl"
+  ],
+  "CHILE:La Tercera online": [
+    "latercera.com"
+  ],
+  "CHILE:Emol.com": [
+    "emol.com"
+  ],
+  "CHILE:Lun.com": [
+    "lun.com"
+  ],
+  "CHILE:Lacuarta.com": [
+    "lacuarta.com"
+  ],
+  "CHILE:Elmostrador.cl": [
+    "elmostrador.cl"
+  ],
+  "CHILE:Theclinic.cl": [
+    "theclinic.cl"
+  ],
+  "CHILE:Radio Cooperativa online": [
+    "cooperativa.cl"
+  ],
+  "CHILE:Ciperchile.cl": [
+    "ciperchile.cl"
+  ],
+  "COLOMBIA:El Tiempo online": [
+    "eltiempo.com"
+  ],
+  "COLOMBIA:Noticias Caracol TV online": [
+    "noticiascaracol.com",
+    "noticias.caracoltv.com"
+  ],
+  "COLOMBIA:Semana online": [
+    "semana.com"
+  ],
+  "COLOMBIA:Pulzo": [
+    "pulzo.com"
+  ],
+  "COLOMBIA:El Espectador online": [
+    "elespectador.com"
+  ],
+  "COLOMBIA:Caracol Radio online": [
+    "caracol.com.co"
+  ],
+  "COLOMBIA:Blu Radio online": [
+    "bluradio.com"
+  ],
+  "COLOMBIA:Noticias RCN TV online": [
+    "noticiasrcn.com"
+  ],
+  "COLOMBIA:Infobae.com": [
+    "infobae.com"
+  ],
+  "COLOMBIA:La Silla Vacía": [
+    "lasillavacia.com"
+  ],
+  "COLOMBIA:Las2Orillas": [
+    "las2orillas.co"
+  ],
+  "COLOMBIA:RCN Radio online": [
+    "rcnradio.com"
+  ],
+  "COLOMBIA:El País online": [
+    "elpais.com.co"
+  ],
+  "MEXICO:Milenio News online": [
+    "milenio.com"
+  ],
+  "MEXICO:El Universal online": [
+    "eluniversal.com.mx"
+  ],
+  "MEXICO:UnoTV News online": [
+    "unotv.com"
+  ],
+  "MEXICO:N+ online": [
+    "nmas.com.mx"
+  ],
+  "MEXICO:TV Azteca News online": [
+    "tvazteca.com"
+  ],
+  "MEXICO:Aristegui Noticias": [
+    "aristeguinoticias.com"
+  ],
+  "MEXICO:Latinus": [
+    "latinus.us"
+  ],
+  "MEXICO:El Heraldo de México online": [
+    "heraldodemexico.com.mx"
+  ],
+  "MEXICO:Reforma online": [
+    "reforma.com"
+  ],
+  "MEXICO:Radio Fórmula News online": [
+    "radioformula.com.mx"
+  ],
+  "MEXICO:La Jornada online": [
+    "jornada.com.mx"
+  ],
+  "MEXICO:Animal Político": [
+    "animalpolitico.com"
+  ],
+  "PERU:Latina News online": [
+    "latinanoticias.pe"
+  ],
+  "PERU:RPP News online": [
+    "rpp.pe"
+  ],
+  "PERU:El Comercio online": [
+    "elcomercio.pe"
+  ],
+  "PERU:La República online": [
+    "larepublica.pe"
+  ],
+  "PERU:Infobae.com": [
+    "infobae.com"
+  ],
+  "PERU:Perú21 online": [
+    "peru21.pe"
+  ],
+  "PERU:ATV News online": [
+    "atv.pe"
+  ],
+  "PERU:Exitosa News online": [
+    "exitosanoticias.pe"
+  ],
+  "PERU:TV Perú online": [
+    "tvperu.gob.pe"
+  ],
+  "PERU:Ojo Público online": [
+    "ojo-publico.com"
+  ],
+  "PERU:Trome online": [
+    "trome.com"
+  ],
+  "PERU:Canal N online": [
+    "canaln.pe"
+  ],
+  "AUSTRALIA:News.com.au": [
+    "news.com.au"
+  ],
+  "AUSTRALIA:ABC News online": [
+    "abc.net.au"
+  ],
+  "AUSTRALIA:Nine News online": [
+    "9news.com.au"
+  ],
+  "AUSTRALIA:Sky News online": [
+    "skynews.com.au"
+  ],
+  "AUSTRALIA:7News.com.au": [
+    "7news.com.au"
+  ],
+  "AUSTRALIA:The Australian online": [
+    "theaustralian.com.au"
+  ],
+  "AUSTRALIA:Sydney Morning Herald online": [
+    "smh.com.au"
+  ],
+  "AUSTRALIA:Australian Financial Review online": [
+    "afr.com"
+  ],
+  "AUSTRALIA:SBS News online": [
+    "sbs.com.au"
+  ],
+  "AUSTRALIA:Herald Sun online": [
+    "heraldsun.com.au"
+  ],
+  "AUSTRALIA:Daily Telegraph online": [
+    "dailytelegraph.com.au"
+  ],
+  "HONG KONG:TVB News online": [
+    "news.tvb.com"
+  ],
+  "HONG KONG:Hk01.com": [
+    "hk01.com"
+  ],
+  "HONG KONG:Oriental Daily News online": [
+    "on.cc"
+  ],
+  "HONG KONG:am730 online": [
+    "am730.com.hk"
+  ],
+  "HONG KONG:RTHK News online": [
+    "news.rthk.hk"
+  ],
+  "HONG KONG:stheadline.com": [
+    "stheadline.com"
+  ],
+  "HONG KONG:Hong Kong Economic Times online": [
+    "hket.com"
+  ],
+  "HONG KONG:Ming Pao online": [
+    "mingpao.com"
+  ],
+  "HONG KONG:In-media": [
+    "inmediahk.net"
+  ],
+  "HONG KONG:Bastillepost": [
+    "bastillepost.com"
+  ],
+  "HONG KONG:South China Morning Post online": [
+    "scmp.com"
+  ],
+  "INDIA:NDTV online": [
+    "ndtv.com"
+  ],
+  "INDIA:India.com": [
+    "india.com"
+  ],
+  "INDIA:The Times of India online": [
+    "timesofindia.indiatimes.com",
+    "timesofindia.com"
+  ],
+  "INDIA:Republic TV online": [
+    "republicworld.com"
+  ],
+  "INDIA:Hindustan Times online": [
+    "hindustantimes.com"
+  ],
+  "INDIA:India Today online": [
+    "indiatoday.in"
+  ],
+  "INDIA:Times Now online": [
+    "timesnownews.com"
+  ],
+  "INDIA:Dainik Bhaskar online": [
+    "bhaskar.com"
+  ],
+  "INDIA:The Hindu online": [
+    "thehindu.com"
+  ],
+  "INDIA:CNN-News18 online": [
+    "news18.com"
+  ],
+  "INDIA:The Indian Express online": [
+    "indianexpress.com"
+  ],
+  "INDONESIA:Detik.com": [
+    "detik.com"
+  ],
+  "INDONESIA:Kompas online": [
+    "kompas.com"
+  ],
+  "INDONESIA:CNN Indonesia online": [
+    "cnnindonesia.com"
+  ],
+  "INDONESIA:Tribunnews online": [
+    "tribunnews.com"
+  ],
+  "INDONESIA:Metro TV News online": [
+    "metrotvnews.com"
+  ],
+  "INDONESIA:TVOne News online": [
+    "tvonenews.com"
+  ],
+  "INDONESIA:Liputan 6 (SCTV News) online": [
+    "liputan6.com"
+  ],
+  "INDONESIA:Kumparan.com": [
+    "kumparan.com"
+  ],
+  "INDONESIA:Tempo.co": [
+    "tempo.co"
+  ],
+  "INDONESIA:Okezone": [
+    "okezone.com"
+  ],
+  "INDONESIA:Merdeka.com": [
+    "merdeka.com"
+  ],
+  "INDONESIA:Viva.co.id": [
+    "viva.co.id"
+  ],
+  "INDONESIA:Sindonews.com": [
+    "sindonews.com"
+  ],
+  "INDONESIA:Jawa Pos online": [
+    "jawapos.com"
+  ],
+  "JAPAN:NHK News online": [
+    "news.web.nhk",
+    "nhk.or.jp"
+  ],
+  "JAPAN:Nippon TV News online": [
+    "news.ntv.co.jp"
+  ],
+  "JAPAN:TV Asahi News online": [
+    "news.tv-asahi.co.jp"
+  ],
+  "JAPAN:TBS News online": [
+    "newsdig.tbs.co.jp"
+  ],
+  "JAPAN:Fuji TV News online": [
+    "fnn.jp"
+  ],
+  "JAPAN:Yomiuri Shimbun online": [
+    "yomiuri.co.jp"
+  ],
+  "JAPAN:Nikkei online": [
+    "nikkei.com"
+  ],
+  "JAPAN:Asahi Shimbun Digital": [
+    "asahi.com"
+  ],
+  "JAPAN:Toyo Keizai online": [
+    "toyokeizai.net"
+  ],
+  "JAPAN:Sankei News online": [
+    "sankei.com"
+  ],
+  "MALAYSIA:Malaysiakini": [
+    "malaysiakini.com"
+  ],
+  "MALAYSIA:Astro Awani online": [
+    "astroawani.com"
+  ],
+  "MALAYSIA:Berita Harian online": [
+    "bharian.com.my"
+  ],
+  "MALAYSIA:Harian Metro online": [
+    "hmetro.com.my"
+  ],
+  "MALAYSIA:Sinar Harian online": [
+    "sinarharian.com.my"
+  ],
+  "MALAYSIA:Siakap Keli": [
+    "siakapkeli.my"
+  ],
+  "MALAYSIA:The Star online": [
+    "thestar.com.my"
+  ],
+  "MALAYSIA:Bernama.com": [
+    "bernama.com"
+  ],
+  "MALAYSIA:Utusan Malaysia online": [
+    "utusan.com.my"
+  ],
+  "MALAYSIA:Free Malaysia Today": [
+    "freemalaysiatoday.com"
+  ],
+  "MALAYSIA:MalaysiaNow": [
+    "malaysianow.com"
+  ],
+  "MALAYSIA:Malay Mail online": [
+    "malaymail.com"
+  ],
+  "MALAYSIA:Sin Chew online": [
+    "sinchew.com.my"
+  ],
+  "PHILIPPINES:GMA News online": [
+    "gmanetwork.com"
+  ],
+  "PHILIPPINES:ABS-CBN News online": [
+    "news.abs-cbn.com",
+    "abs-cbn.com"
+  ],
+  "PHILIPPINES:Philippine Daily Inquirer online": [
+    "inquirer.net"
+  ],
+  "PHILIPPINES:Rappler": [
+    "rappler.com"
+  ],
+  "PHILIPPINES:TV5 News online": [
+    "news5.com.ph"
+  ],
+  "PHILIPPINES:The Philippine Star online": [
+    "philstar.com"
+  ],
+  "PHILIPPINES:Manila Bulletin online": [
+    "mb.com.ph"
+  ],
+  "PHILIPPINES:Bilyonaryo (incl. Bilyonaryo News Channel) online": [
+    "bilyonaryo.com"
+  ],
+  "PHILIPPINES:PEP.ph": [
+    "pep.ph"
+  ],
+  "PHILIPPINES:Manila Times online": [
+    "manilatimes.net"
+  ],
+  "PHILIPPINES:DZRH online": [
+    "dzrh.com.ph"
+  ],
+  "PHILIPPINES:SunStar online": [
+    "sunstar.com.ph"
+  ],
+  "SINGAPORE:Channel News Asia online": [
+    "channelnewsasia.com"
+  ],
+  "SINGAPORE:Mothership.sg": [
+    "mothership.sg"
+  ],
+  "SINGAPORE:Straits Times online": [
+    "straitstimes.com"
+  ],
+  "SINGAPORE:AsiaOne.com": [
+    "asiaone.com"
+  ],
+  "SINGAPORE:STOMP": [
+    "stomp.straitstimes.com"
+  ],
+  "SINGAPORE:Mustsharenews.com": [
+    "mustsharenews.com"
+  ],
+  "SINGAPORE:The Business Times online": [
+    "businesstimes.com.sg"
+  ],
+  "SINGAPORE:The Online Citizen": [
+    "theonlinecitizen.com"
+  ],
+  "SINGAPORE:8world News": [
+    "8world.com"
+  ],
+  "SINGAPORE:The Independent Singapore": [
+    "theindependent.sg"
+  ],
+  "SINGAPORE:Zaobao online": [
+    "zaobao.com.sg"
+  ],
+  "SOUTH KOREA:MBC News online": [
+    "imnews.imbc.com"
+  ],
+  "SOUTH KOREA:YTN online": [
+    "ytn.co.kr"
+  ],
+  "SOUTH KOREA:KBS News online": [
+    "news.kbs.co.kr"
+  ],
+  "SOUTH KOREA:JTBC News online": [
+    "news.jtbc.co.kr"
+  ],
+  "SOUTH KOREA:SBS News online": [
+    "news.sbs.co.kr"
+  ],
+  "SOUTH KOREA:YonhapNews TV online": [
+    "yonhapnewstv.co.kr"
+  ],
+  "SOUTH KOREA:Yonhap News online": [
+    "yna.co.kr"
+  ],
+  "SOUTH KOREA:Chosun Ilbo online": [
+    "chosun.com"
+  ],
+  "SOUTH KOREA:TV Chosun online": [
+    "news.tvchosun.com"
+  ],
+  "SOUTH KOREA:Hankyoreh online": [
+    "hani.co.kr"
+  ],
+  "SOUTH KOREA:Korean Economic Daily online": [
+    "hankyung.com"
+  ],
+  "SOUTH KOREA:Joongang Ilbo online": [
+    "joongang.co.kr",
+    "joongangdaily.joins.com"
+  ],
+  "TAIWAN:ETtoday online": [
+    "ettoday.net"
+  ],
+  "TAIWAN:Television Broadcasts Satellite News online": [
+    "news.tvbs.com.tw"
+  ],
+  "TAIWAN:Eastern Broadcasting News online": [
+    "news.ebc.net.tw"
+  ],
+  "TAIWAN:Sanlih E-Television News online": [
+    "setn.com"
+  ],
+  "TAIWAN:Liberty Times online": [
+    "ltn.com.tw"
+  ],
+  "TAIWAN:Storm Media": [
+    "storm.mg"
+  ],
+  "TAIWAN:United Daily News online": [
+    "udn.com"
+  ],
+  "TAIWAN:ChungTien News online": [
+    "ctinews.com"
+  ],
+  "TAIWAN:China Times online": [
+    "chinatimes.com"
+  ],
+  "TAIWAN:cnYes.com": [
+    "cnyes.com"
+  ],
+  "TAIWAN:Public Television Service News online": [
+    "news.pts.org.tw"
+  ],
+  "TAIWAN:Business Weekly online": [
+    "businessweekly.com.tw"
+  ],
+  "THAILAND:Thai Rath online": [
+    "thairath.co.th"
+  ],
+  "THAILAND:ThaiPBS News online": [
+    "thaipbs.or.th"
+  ],
+  "THAILAND:Khaosod online": [
+    "khaosod.co.th",
+    "khaosodenglish.com"
+  ],
+  "THAILAND:Workpoint Today": [
+    "workpointtoday.com"
+  ],
+  "THAILAND:PPTV online": [
+    "pptvhd36.com"
+  ],
+  "THAILAND:Matichon online": [
+    "matichon.co.th"
+  ],
+  "THAILAND:Nation online": [
+    "nationthailand.com"
+  ],
+  "THAILAND:Prachatai": [
+    "prachatai.com"
+  ],
+  "THAILAND:Siam Sport": [
+    "siamsport.co.th"
+  ],
+  "THAILAND:Bangkok Post online": [
+    "bangkokpost.com"
+  ],
+  "THAILAND:Manager online": [
+    "mgronline.com"
+  ],
+  "THAILAND:The Standard Thailand": [
+    "thestandard.co"
+  ],
+  "KENYA:Tuko.co.ke": [
+    "tuko.co.ke"
+  ],
+  "KENYA:Citizen TV online": [
+    "citizen.digital"
+  ],
+  "KENYA:Kenyans.co.ke": [
+    "kenyans.co.ke"
+  ],
+  "KENYA:Daily Nation online": [
+    "nation.africa"
+  ],
+  "KENYA:The Standard online": [
+    "standardmedia.co.ke"
+  ],
+  "KENYA:NTV online": [
+    "ntvkenya.co.ke"
+  ],
+  "KENYA:Nairobi News": [
+    "nairobinews.nation.africa"
+  ],
+  "KENYA:The Star online": [
+    "the-star.co.ke"
+  ],
+  "KENYA:Business Daily online": [
+    "businessdailyafrica.com"
+  ],
+  "KENYA:TV47 online": [
+    "tv47.digital"
+  ],
+  "MOROCCO:Hespress": [
+    "hespress.com"
+  ],
+  "MOROCCO:Hibapress": [
+    "hibapress.com"
+  ],
+  "MOROCCO:Chouf TV": [
+    "chouftv.ma"
+  ],
+  "MOROCCO:2M online": [
+    "2m.ma"
+  ],
+  "MOROCCO:Le360": [
+    "le360.ma"
+  ],
+  "MOROCCO:Medi 1 TV online": [
+    "medi1tv.com"
+  ],
+  "MOROCCO:Al Yaoum 24 online": [
+    "alyaoum24.com"
+  ],
+  "MOROCCO:Assabah online": [
+    "assabah.ma"
+  ],
+  "MOROCCO:Médias24": [
+    "medias24.com"
+  ],
+  "MOROCCO:Al3omk": [
+    "al3omk.com"
+  ],
+  "MOROCCO:Akhbarona": [
+    "akhbarona.com"
+  ],
+  "NIGERIA:Pulse.ng": [
+    "pulse.ng"
+  ],
+  "NIGERIA:Legit.ng": [
+    "legit.ng"
+  ],
+  "NIGERIA:Punch online": [
+    "punchng.com"
+  ],
+  "NIGERIA:Vanguard online": [
+    "vanguardngr.com"
+  ],
+  "NIGERIA:Daily Trust online": [
+    "dailytrust.com"
+  ],
+  "NIGERIA:Arise TV online": [
+    "arise.tv"
+  ],
+  "NIGERIA:TVC News online": [
+    "tvcnews.tv"
+  ],
+  "NIGERIA:Sahara Reporters": [
+    "saharareporters.com"
+  ],
+  "NIGERIA:Channels Television online": [
+    "channelstv.com"
+  ],
+  "NIGERIA:Daily Post online": [
+    "dailypost.ng"
+  ],
+  "NIGERIA:THISDAY LIVE": [
+    "thisdaylive.com"
+  ],
+  "SOUTH AFRICA:News24": [
+    "news24.com"
+  ],
+  "SOUTH AFRICA:eNCA online": [
+    "enca.com"
+  ],
+  "SOUTH AFRICA:SABC News online": [
+    "sabcnews.com"
+  ],
+  "SOUTH AFRICA:The South African": [
+    "thesouthafrican.com"
+  ],
+  "SOUTH AFRICA:The Citizen online": [
+    "citizen.co.za"
+  ],
+  "SOUTH AFRICA:Daily Maverick": [
+    "dailymaverick.co.za"
+  ],
+  "SOUTH AFRICA:Netwerk24 online": [
+    "netwerk24.com"
+  ],
+  "SOUTH AFRICA:Mail & Guardian online": [
+    "mg.co.za"
+  ],
+  "SOUTH AFRICA:TimesLive": [
+    "timeslive.co.za"
+  ],
+  "SOUTH AFRICA:SowetanLive": [
+    "sowetanlive.co.za"
+  ],
+  "SOUTH AFRICA:IOL": [
+    "iol.co.za"
+  ]
+}
