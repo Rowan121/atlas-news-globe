@@ -6,7 +6,7 @@ Atlas is an interactive globe for exploring how the same news story ranks in dif
 
 ![A story’s country rankings with the United States highlighted on the globe](docs/atlas-globe.png)
 
-Open a story’s country list and hover over a place to turn the globe toward it. Select the country, expand the headline, and click **See sources** to read the original articles.
+Open a story’s country list and hover over a place to turn the globe toward it. Click **See sources** next to any country to browse its publishers and read the original articles. On touchscreens the buttons are always visible.
 
 ## What the rankings mean
 

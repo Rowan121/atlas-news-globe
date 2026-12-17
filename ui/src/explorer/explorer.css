@@ -157,16 +157,15 @@ a { color:inherit }
 .story-rank::after {
   content:'';
   flex:none;
-  width:10px;
-  height:10px;
-  margin-inline-end:4px;
-  border:solid currentColor;
-  border-width:0 2.5px 2.5px 0;
-  transform:translateY(-3px) rotate(45deg);
+  width:18px;
+  height:18px;
+  background:currentColor;
+  clip-path:polygon(28% 14%,37% 5%,82% 50%,37% 95%,28% 86%,64% 50%);
+  transform:rotate(0deg);
   transition:transform .16s ease;
 }
 .news-story[aria-expanded="true"]>.story-rank::after {
-  transform:translateY(3px) rotate(225deg);
+  transform:rotate(90deg);
 }
 .news-story.is-selected>.story-rank { color:color-mix(in srgb,var(--selection-color) 42%,#151b20) }
 .with-world-rank {
@@ -230,15 +229,11 @@ a { color:inherit }
   font-weight:400;
   line-height:1;
 }
-.country-toggle:hover, .country-toggle:focus-visible { background:#eaf0f0 }
 .country-toggle[aria-current="location"] {
   font-size:clamp(19px,1.6vw,24px);
   font-weight:800;
   line-height:1.12;
-  background:color-mix(in srgb,var(--flag-primary) 27%,white);
-  box-shadow:inset 5px 0 var(--flag-primary);
 }
-.country-toggle[aria-current="location"]:hover { background:color-mix(in srgb,var(--flag-primary) 34%,white) }
 .countries-see-more {
   display:block;
   width:100%;

@@ -18,7 +18,7 @@ const articles = ['Budget announced', 'Government statement'].map((title, i) => 
 const publisher = { name: 'Example Times', articleCount: 2, weeklyReachPct: 20, articles };
 function openSources(sources: MarketPublisher[]) {
   render(<CountrySources countryId="IRL" countryName="Ireland" publishers={sources} />);
-  const trigger = screen.getByRole('button', { name: 'See sources' });
+  const trigger = screen.getByRole('button', { name: 'See sources in Ireland' });
   expect(trigger).toHaveAttribute('aria-expanded', 'false');
   fireEvent.click(trigger);
   expect(screen.getByRole('heading', { name: 'Most read publishers in Ireland' })).toBeInTheDocument();
@@ -35,7 +35,7 @@ describe('country story sources', () => {
     expect(screen.getByText(/Article readership unavailable/)).toBeInTheDocument();
     fireEvent.click(toggle);
     expect(screen.queryByRole('link', { name: 'Government statement' })).toBeNull();
-    fireEvent.click(screen.getByRole('button', { name: 'See sources' }));
+    fireEvent.click(screen.getByRole('button', { name: 'See sources in Ireland' }));
     expect(screen.queryByRole('button', { name: /Example Times/ })).toBeNull();
   });
   it('labels publisher-reported views with their geography and links their source', () => {

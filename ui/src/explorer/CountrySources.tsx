@@ -104,6 +104,7 @@ export function CountrySources({ countryId, countryName, publishers, surveyYear 
   const hasReach = publishers.some(publisher => publisher.weeklyReachPct !== undefined);
   return <>
     <button type="button" className="country-sources-trigger" aria-expanded={open}
+      aria-label={`See sources in ${placeNameInSentence(countryName)}`}
       aria-controls={id} onClick={() => setOpen(!open)}>See sources</button>
     <section id={id} ref={panelRef} hidden={!open} className="country-sources-panel" aria-labelledby={`${id}-title`}>
       {open && <>

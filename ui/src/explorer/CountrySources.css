@@ -2,16 +2,26 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
-  background: color-mix(in srgb, var(--flag-primary) 24%, white);
+}
+.country-sources-row:is(:hover, :focus-within, :has(> .country-sources-trigger[aria-expanded="true"])) {
+  background: color-mix(in srgb, var(--flag-primary) 12%, white);
+  box-shadow: inset 4px 0 var(--flag-primary);
+}
+.country-sources-row:has(> .country-toggle[aria-current="location"]) {
+  background: color-mix(in srgb, var(--flag-primary) 27%, white);
   box-shadow: inset 5px 0 var(--flag-primary);
 }
-.country-sources-row > .country-toggle { align-self: stretch; min-width: 0 }
+.country-sources-row > .country-toggle {
+  align-self: stretch;
+  min-width: 0;
+  padding-inline-end: 6px;
+}
 .country-sources-trigger {
   grid-column: 2;
   grid-row: 1;
   justify-self: end;
   margin: 7px 10px 7px 4px;
-  padding: 10px 14px;
+  padding: 10px 12px;
   min-height: 44px;
   border: 0;
   border-radius: 6px;
@@ -22,12 +32,26 @@
   line-height: 1.1;
   white-space: nowrap;
 }
+/* Keep the button's space reserved so the row stays put as the pointer crosses it. */
+@media (hover: hover) and (pointer: fine) {
+  .country-sources-row:not(:hover, :focus-within) > .country-toggle:not([aria-current]) + .country-sources-trigger[aria-expanded="false"] {
+    visibility: hidden;
+  }
+}
 @container (max-width: 420px) {
-  .country-sources-row { grid-template-columns: minmax(0, 1fr) }
+  .country-sources-row > .country-toggle {
+    padding-inline-start: 14px;
+    gap: 8px;
+  }
   .country-sources-trigger {
-    grid-area: 2 / 1;
-    justify-self: start;
-    margin: 0 var(--feed-inset) 12px;
+    padding: 8px 10px;
+    font-size: 15px;
+  }
+}
+@container (max-width: 345px) {
+  .country-sources-trigger {
+    width: 78px;
+    white-space: normal;
   }
 }
 .country-sources-trigger:hover, .country-sources-trigger[aria-expanded=true] { background: #093e79 }
@@ -103,10 +127,3 @@
 }
 .source-article-list li > a:hover { text-decoration-color: currentColor }
 .source-article-meta { display: block; margin-top: 3px }
-@media (prefers-reduced-motion: no-preference) {
-  .country-sources-trigger { animation: source-tab-in 160ms ease-out }
-  @keyframes source-tab-in {
-    from { opacity: 0; transform: translateX(8px) }
-    to { opacity: 1; transform: translateX(0) }
-  }
-}

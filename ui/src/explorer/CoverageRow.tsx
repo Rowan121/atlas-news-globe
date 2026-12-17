@@ -1,6 +1,7 @@
 import { useId, useRef, useState, type ReactNode } from 'react';
 import { CountrySources } from './CountrySources';
 import { countryDisplayName, countryFlag, placeNameInSentence, storyRankLabel } from './country-display';
+import { flagTheme } from './flag-theme';
 import type { Country } from './types';
 import type { StoryMarkets } from './market-reach';
 
@@ -80,22 +81,24 @@ export function CountryRankings({ markets, names, ranks, feedSizes, tiedLocation
         const rankDetail = `#${ranks[id]} of ${count} tracked ${count === 1 ? 'story' : 'stories'} in ${placeNameInSentence(name)}.`
           + (tiedLocations?.has(id) ? ' Coverage scores are tied. Edition order breaks the tie.' : '');
         return (
-          <div className={currentCountryId === id ? 'outlet-row country-sources-row' : 'outlet-row'} key={id}>
+          <div key={id} className="outlet-row country-sources-row" style={flagTheme(id)}
+            onPointerEnter={event => { if (event.pointerType !== 'touch') onCountryPreview(id); }}
+            onPointerLeave={event => { if (event.pointerType !== 'touch') onCountryPreview(null); }}
+            onFocus={event => {
+              if (!event.currentTarget.contains(event.relatedTarget)) onCountryPreview(id);
+            }}
+            onBlur={event => {
+              if (!event.currentTarget.contains(event.relatedTarget)) onCountryPreview(null);
+            }}>
             <button type="button" className="country-toggle" aria-label={label}
               title={rankDetail} aria-description={rankDetail}
               aria-current={currentCountryId === id ? 'location' : undefined}
-              onPointerEnter={event => { if (event.pointerType !== 'touch') onCountryPreview(id); }}
-              onPointerLeave={event => { if (event.pointerType !== 'touch') onCountryPreview(null); }}
-              onFocus={() => onCountryPreview(id)}
-              onBlur={() => onCountryPreview(null)}
               onClick={event => onCountrySelect({ id, name }, event.currentTarget.getBoundingClientRect().top)}>
               <span className="country-flag" aria-hidden="true">{countryFlag(id)}</span>
               <span>{label}</span>
             </button>
-            {currentCountryId === id && (
-              <CountrySources countryId={id} countryName={name} surveyYear={surveyYear}
-                publishers={markets[id].publishers} />
-            )}
+            <CountrySources countryId={id} countryName={name} surveyYear={surveyYear}
+              publishers={markets[id].publishers} />
           </div>
         );
       })}

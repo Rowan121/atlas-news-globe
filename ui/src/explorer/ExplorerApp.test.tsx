@@ -183,7 +183,7 @@ describe('News coverage', () => {
     expect(screen.getByTestId('map')).toHaveAttribute('data-countries', '');
     fireEvent.click(screen.getByRole('button', { name: 'Pick Canada' }));
     expect(storyTitles()).toEqual([]);
-    expect(feed().queryByRole('button', { name: 'See sources' })).toBeNull();
+    expect(feed().queryByRole('button', { name: /^See sources/ })).toBeNull();
   });
 
   it('opens on the widest reported story and labels its globe without duplicating the headline', () => {
@@ -228,7 +228,8 @@ describe('News coverage', () => {
     const railPanel = openPanel(/^Rail link/);
     expect(feed().getByRole('button', { name: /^Energy agreement/ })).toHaveAttribute('aria-expanded', 'false');
     expect(selectedStory()).toHaveTextContent('Rail link');
-    expect(within(railPanel).getAllByRole('button')).toHaveLength(2);
+    expect(within(railPanel).getAllByRole('button', { name: /^#/ })).toHaveLength(2);
+    expect(within(railPanel).getAllByRole('button', { name: /^See sources in/ })).toHaveLength(2);
     expect(countryButton(2, 'Canada')).toHaveTextContent('#2 story in Canada');
     expect(countryButton(1, 'Japan')).toHaveTextContent('#1 story in Japan');
     expect(screen.getByTestId('map')).toHaveAttribute('data-countries', 'CAN,JPN');
@@ -293,14 +294,21 @@ describe('News coverage', () => {
   it('reveals country rows and sources only after the headline opens and resets them on collapse', () => {
     mount();
     openPanel(/^Energy agreement/);
-    expect(feed().queryByRole('button', { name: 'See sources' })).toBeNull();
+    const usSources = () => feed().getByRole('button', { name: 'See sources in the United States' });
+    fireEvent.click(usSources());
+    expect(feed().getByRole('heading', { name: 'Most read publishers in the United States' })).toBeVisible();
+    expect(sidebar().getByRole('heading', { name: 'Most read globally' })).toBeVisible();
     fireEvent.click(countryButton(1, 'Canada'));
     expect(selectedStory()).toHaveAttribute('aria-expanded', 'false');
     expect(feed().queryByRole('button', { current: 'location' })).toBeNull();
-    expect(feed().queryByRole('button', { name: 'See sources' })).toBeNull();
+    expect(feed().queryByRole('button', { name: /^See sources/ })).toBeNull();
     openPanel(/^Energy agreement/);
     expect(countryButton(1, 'Canada')).toHaveAttribute('aria-current', 'location');
-    fireEvent.click(feed().getByRole('button', { name: 'See sources' }));
+    expect(usSources()).toHaveAttribute('aria-expanded', 'false');
+    fireEvent.click(usSources());
+    expect(feed().getByRole('heading', { name: 'Most read publishers in the United States' })).toBeVisible();
+    expect(sidebar().getByRole('heading', { name: 'Canada' })).toBeVisible();
+    fireEvent.click(feed().getByRole('button', { name: 'See sources in Canada' }));
     expect(feed().getByRole('heading', { name: 'Most read publishers in Canada' })).toBeVisible();
     fireEvent.click(feed().getByRole('button', { name: /Star.*1 article/i }));
     expect(feed().getByRole('link', { name: 'Report 2' })).toHaveAttribute('href', 'https://example.com/2');
@@ -308,18 +316,20 @@ describe('News coverage', () => {
     expect(selectedStory()).toHaveAttribute('aria-expanded', 'false');
     expect(feed().queryByRole('region', { name: 'Countries by story rank' })).toBeNull();
     expect(feed().queryByRole('button', { current: 'location' })).toBeNull();
-    expect(feed().queryByRole('button', { name: 'See sources' })).toBeNull();
+    expect(feed().queryByRole('button', { name: /^See sources/ })).toBeNull();
     expect(feed().queryByRole('link', { name: 'Report 2' })).toBeNull();
     openPanel(/^Energy agreement/);
-    expect(feed().getByRole('button', { name: 'See sources' })).toHaveAttribute('aria-expanded', 'false');
+    expect(feed().getByRole('button', { name: 'See sources in Canada' })).toHaveAttribute('aria-expanded', 'false');
     openPanel(/^Rail link/);
-    expect(feed().getByRole('button', { name: 'See sources' })).toHaveAttribute('aria-expanded', 'false');
+    expect(feed().getByRole('button', { name: 'See sources in Canada' })).toHaveAttribute('aria-expanded', 'false');
     expect(feed().queryByRole('link', { name: 'Report 2' })).toBeNull();
-    fireEvent.click(feed().getByRole('button', { name: 'See sources' }));
+    fireEvent.click(feed().getByRole('button', { name: 'See sources in Canada' }));
     fireEvent.click(feed().getByRole('button', { name: /Star.*1 article/i }));
     expect(feed().getByRole('link', { name: 'Report 4' })).toBeVisible();
     fireEvent.click(worldwideButton(2));
-    expect(feed().queryByRole('button', { name: 'See sources' })).toBeNull();
+    expect(feed().getByRole('button', { name: 'See sources in Japan' })).toHaveAttribute('aria-expanded', 'false');
+    expect(feed().getByRole('button', { name: 'See sources in Canada' })).toHaveAttribute('aria-expanded', 'true');
+    expect(feed().getByRole('link', { name: 'Report 4' })).toBeVisible();
   });
 
   it('scrolls the destination headline to the vertical position of the clicked country link', () => {
@@ -367,7 +377,7 @@ describe('News coverage', () => {
     expect(selectedStory()).toHaveAccessibleName('Rail link #2 story in Canada');
     expect(selectedStory()).toHaveAttribute('aria-expanded', 'false');
     expect(selectedStory()).toHaveFocus();
-    expect(feed().queryByRole('button', { name: 'See sources' })).toBeNull();
+    expect(feed().queryByRole('button', { name: /^See sources/ })).toBeNull();
 
     fireEvent.click(screen.getByRole('button', { name: 'Pick Canada' }));
     expect(selectedStory()).toHaveAccessibleName('Energy agreement #1 story in Canada');
@@ -581,7 +591,7 @@ it('orders country stories by reach times article volume, then falls back to act
   fireEvent.click(screen.getByRole('button', { name: 'Pick Canada' }));
   expect(storyTitles()).toEqual(['Rail link', 'Energy agreement', 'Regional wire report']);
   const domestic = within(openPanel(/^Regional wire report/));
-  expect(domestic.getByRole('button', { name: 'See sources' })).toHaveAttribute('aria-expanded', 'false');
+  expect(domestic.getByRole('button', { name: 'See sources in Canada' })).toHaveAttribute('aria-expanded', 'false');
   expect(countryButton(3, 'Canada')).toBeVisible();
   expect(domestic.queryByText('Canadian Wire')).not.toBeInTheDocument();
   expect(feed().getAllByRole('button', { name: /story globally/i })).toEqual([
