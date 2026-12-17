@@ -18,7 +18,7 @@ import { buildMarketCoverage, type ReachSurvey } from './market-reach';
 import type { Country, GlobeViewProps } from './types';
 
 vi.mock('./GlobeView', () => ({
-  GlobeView: ({ mode, publishersByCountry, onCountrySelect, geography, usStatePublishers, selectedCountry, highlightedCountryId, storyCountryRanks, storyStateRanks }: GlobeViewProps) => (
+  GlobeView: ({ mode, publishersByCountry, onCountrySelect, geography, usStatePublishers, selectedCountry, highlightedCountryId }: GlobeViewProps) => (
     <div
       data-testid="map"
       data-mode={mode}
@@ -28,8 +28,6 @@ vi.mock('./GlobeView', () => ({
       data-geography={geography}
       data-publishers={JSON.stringify(publishersByCountry)}
       data-states={JSON.stringify(usStatePublishers)}
-      data-ranks={JSON.stringify(storyCountryRanks)}
-      data-state-ranks={JSON.stringify(storyStateRanks)}
     >
       {([
         { id: 'CAN', name: 'Canada', coordinates: [-106, 56] },
@@ -169,7 +167,7 @@ describe('News coverage', () => {
     expect(worldwideButton(1)).toBeVisible();
     fireEvent.click(screen.getByRole('button', { name: 'Pick Hawaii' }));
     expect(storyTitles()).toEqual(['Energy agreement']);
-    expect(JSON.parse(screen.getByTestId('map').dataset.stateRanks!)).toEqual({ HI: 1 });
+    expect(selectedStory()).toHaveAccessibleName('Energy agreement #1 story in Hawaii');
   });
 
   it('loads an empty feed when the entire edition contains only single-country stories', async () => {
@@ -284,8 +282,9 @@ describe('News coverage', () => {
       expect(selectedStory()).toHaveFocus();
       expect(map.dataset.selectedCountry).toBe(id);
       expect(map.dataset.publishers).toBe(bars);
-      expect(JSON.parse(map.dataset.ranks!)).toEqual({ CAN: 2, JPN: 2 });
       openPanel(/^Rail link/);
+      expect(countryButton(2, 'Canada')).toBeVisible();
+      expect(countryButton(2, 'Japan')).toBeVisible();
       expect(countryButton(2, name)).toHaveAttribute('aria-current', 'location');
       expect(countryButtons().filter(row => row.hasAttribute('aria-current'))).toHaveLength(1);
     }
@@ -360,21 +359,23 @@ describe('News coverage', () => {
     expect(screen.getByTestId('map')).not.toHaveAttribute('data-selected-country');
   });
 
-  it('selects the country leader with its details closed on every globe pick', () => {
+  it('follows an open story to its local rank and starts at the leader when browsing', () => {
     mount();
     openPanel(/^Rail link/);
-    for (let attempt = 0; attempt < 2; attempt++) {
-      fireEvent.click(screen.getByRole('button', { name: 'Pick Canada' }));
-      expect(storyTitles()).toEqual(['Energy agreement', 'Rail link']);
-      expect(selectedStory()).toHaveTextContent('Energy agreement');
-      expect(selectedStory()).toHaveAttribute('aria-expanded', 'false');
-      expect(feed().queryByRole('button', { name: '#1 story in Canada' })).toBeNull();
-      expect(feed().queryByRole('button', { name: 'See sources' })).toBeNull();
-      const map = screen.getByTestId('map');
-      expect(map.dataset.selectedCountry).toBe('CAN');
-      expect(Object.keys(JSON.parse(map.dataset.publishers!)).sort()).toEqual(['CAN', 'USA']);
-      openPanel(/^Rail link/);
-    }
+    fireEvent.click(screen.getByRole('button', { name: 'Pick Canada' }));
+    expect(storyTitles()).toEqual(['Energy agreement', 'Rail link']);
+    expect(selectedStory()).toHaveAccessibleName('Rail link #2 story in Canada');
+    expect(selectedStory()).toHaveAttribute('aria-expanded', 'false');
+    expect(selectedStory()).toHaveFocus();
+    expect(feed().queryByRole('button', { name: 'See sources' })).toBeNull();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Pick Canada' }));
+    expect(selectedStory()).toHaveAccessibleName('Energy agreement #1 story in Canada');
+    expect(selectedStory()).toHaveAttribute('aria-expanded', 'false');
+    // Japan only has the rail story, so an unranked selection falls back to its leader.
+    openPanel(/^Energy agreement/);
+    fireEvent.click(screen.getByRole('button', { name: 'Pick Japan' }));
+    expect(selectedStory()).toHaveAccessibleName('Rail link #1 story in Japan');
   });
 
   it('identifies a tie only in markets where other stories have the same local evidence', () => {
@@ -583,7 +584,13 @@ it('orders country stories by reach times article volume, then falls back to act
   expect(domestic.getByRole('button', { name: 'See sources' })).toHaveAttribute('aria-expanded', 'false');
   expect(countryButton(3, 'Canada')).toBeVisible();
   expect(domestic.queryByText('Canadian Wire')).not.toBeInTheDocument();
-  expect(feed().queryByRole('button', { name: /story globally/i })).not.toBeInTheDocument();
+  expect(feed().getAllByRole('button', { name: /story globally/i })).toEqual([
+    worldwideButton(2), worldwideButton(1),
+  ]);
+  expect(selectedStory().closest('.story-controls')?.querySelector('.world-rank')).toBeNull();
+  fireEvent.click(worldwideButton(2));
+  expect(selectedStory()).toHaveAccessibleName('Rail link #2 story globally');
+  expect(selectedStory()).toHaveAttribute('aria-expanded', 'true');
   fireEvent.click(screen.getByRole('button', { name: 'Pick Japan' }));
   expect(feed().queryByRole('button', { name: /^Regional wire report/ })).not.toBeInTheDocument();
   expect(selectedStory()).toHaveTextContent('Rail link');
@@ -635,7 +642,6 @@ it('uses reporting from state-based outlets for the state feed and returns globa
   expect(sidebar().getByRole('heading', { name: 'Hawaii' })).toBeVisible();
   expect(selectedStory()).toHaveAccessibleName('Rail link #1 story in Hawaii');
   expect(selectedStory()).toHaveAttribute('aria-expanded', 'false');
-  expect(JSON.parse(screen.getByTestId('map').dataset.stateRanks!)).toEqual({ HI: 1 });
   expect(feed().queryByRole('button', { name: /^Energy agreement/ })).toBeNull();
   fireEvent.click(showGlobalButton());
   expect(sidebar().getByRole('heading', { name: 'Most read globally' })).toBeVisible();

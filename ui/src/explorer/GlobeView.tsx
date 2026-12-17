@@ -13,7 +13,7 @@ import type {
 import type { FeatureCollection, Geometry } from 'geojson';
 import type { Country, GlobeViewProps } from './types';
 import { flagTheme } from './flag-theme';
-import { countryDisplayName, countryFlag, placeNameInSentence, storyRankLabel } from './country-display';
+import { countryDisplayName, countryFlag, placeNameInSentence } from './country-display';
 import { indexRegions, regionalCoverage, type RegionIndex, type RegionBoundaries } from './regional-coverage';
 import {
   buildCountryGrid,
@@ -199,7 +199,6 @@ export function GlobeView(props: GlobeViewProps) {
   const propsRef = useRef(props);
   const hoveredIdRef = useRef<string | null>(null);
   const previousCameraCountry = useRef<GlobeViewProps['selectedCountry']>(null);
-  const previewOrigin = useRef<{center: [number, number]; zoom: number} | null>(null);
   const selectedIdRef = useRef<string | null>(null);
   const gridRef = useRef<CountryGrid>([]);
   const [states, setStates] = useState<Awaited<ReturnType<typeof loadStateBoundaries>>>();
@@ -216,7 +215,7 @@ export function GlobeView(props: GlobeViewProps) {
   const [failed, setFailed] = useState(false);
   const [tooltip, setTooltip] = useState<{
     country: Country;
-    state?: { code: string; name: string };
+    stateName?: string;
     x: number;
     y: number;
   } | null>(null);
@@ -415,10 +414,10 @@ export function GlobeView(props: GlobeViewProps) {
             );
             propsRef.current.onCountryHover(country);
           }
-          const state = propsRef.current.selectedCountry?.id === 'USA' && feature?.properties?.stateCode
-            ? { code: String(feature.properties.stateCode), name: String(feature.properties.atlasName) }
+          const stateName = propsRef.current.selectedCountry?.id === 'USA' && feature?.properties?.stateCode
+            ? String(feature.properties.atlasName)
             : undefined;
-          setTooltip({ country, state, x: event.point.x, y: event.point.y });
+          setTooltip({ country, stateName, x: event.point.x, y: event.point.y });
         });
         map.on('mouseout', clearHover);
         map.on('movestart', clearHover);
@@ -496,29 +495,25 @@ export function GlobeView(props: GlobeViewProps) {
     const selected = props.selectedCountry;
     const changed = selected !== previousCameraCountry.current;
     previousCameraCountry.current = selected;
-    if (changed) previewOrigin.current = null;
     const preview = props.highlightedCountryId;
     const row = gridRef.current.find(({ country }) => country.id === (preview || selected?.id));
     const duration = reduceMotion() ? 0 : 650;
     if (preview && row) {
       // Debounce passing across adjacent rows, then center even nearby countries.
       const timer = window.setTimeout(() => {
-        previewOrigin.current ??= {center: map.getCenter().toArray(), zoom: map.getZoom()};
         map.easeTo({ center: row.country.coordinates,
-          zoom: selected ? countryZoom(container, row, false) : previewOrigin.current.zoom,
+          zoom: selected ? countryZoom(container, row, false) : map.getZoom(),
           duration });
       }, 100);
       return () => window.clearTimeout(timer);
     }
-    const origin = previewOrigin.current;
-    previewOrigin.current = null;
-    if (!changed && !origin) return;
+    // Leaving a sidebar row clears its highlight without moving the camera.
+    if (!changed) return;
     if (selected && row) {
       map.easeTo({ center: selected.state?.coordinates ?? row.country.coordinates,
         zoom: countryZoom(container, row, Boolean(selected.state)), duration });
-    } else {
-      const center = initialCenterRef.current;
-      map.easeTo({ ...(origin ?? { center, zoom: globeZoom(container, center[1]) }), duration });
+    } else if (!selected) {
+      map.easeTo({ zoom: globeZoom(container, map.getCenter().lat), duration });
     }
   }, [props.selectedCountry, props.highlightedCountryId, ready]);
 
@@ -548,12 +543,6 @@ export function GlobeView(props: GlobeViewProps) {
     };
   }, [ready, props.highlightedCountryId]);
 
-  const place = tooltip?.state?.name ?? tooltip?.country.name;
-  const storyRank = tooltip?.state
-    ? props.storyStateRanks?.[tooltip.state.code]
-    : tooltip && props.storyCountryRanks[tooltip.country.id];
-  const browsing = props.mode === 'world';
-  const storyLabel = storyRank ? storyRankLabel(storyRank, place) : place;
   const width = containerRef.current?.clientWidth ?? 300;
   const height = containerRef.current?.clientHeight ?? 300;
   const tooltipWidth = Math.min(295, width - 16);
@@ -574,9 +563,9 @@ export function GlobeView(props: GlobeViewProps) {
       <div
         ref={containerRef}
         className="atlas-globe-canvas"
-        aria-label={browsing
+        aria-label={props.mode === 'world'
           ? 'Interactive world globe. Drag to rotate, scroll or pinch to zoom, and select a country to see its most read stories.'
-          : 'Interactive world globe. Darker shading within a selected country shows more articles from local outlets covering this story. Hover to see the story’s local rank. Drag to rotate, scroll or pinch to zoom, and select a country to browse its stories.'}
+          : 'Interactive world globe. Darker shading within a selected country shows more articles from local outlets covering this story. Drag to rotate, scroll or pinch to zoom, and select a place to browse its most read stories.'}
       />
       {!ready && !failed && (
         <div className="atlas-globe-status" role="status">
@@ -595,9 +584,8 @@ export function GlobeView(props: GlobeViewProps) {
         >
           <strong className="atlas-hover-country">
             <span className="country-flag" aria-hidden="true">{countryFlag(tooltip.country.id)}</span>
-            <span>{browsing ? `See most read in ${placeNameInSentence(tooltip.country.name)}` : storyLabel}</span>
+            <span>See most read in {placeNameInSentence(tooltip.stateName ?? tooltip.country.name)}</span>
           </strong>
-          {!browsing && !storyRank && <small className="atlas-hover-empty">This story is unranked here.</small>}
         </div>
       )}
     </div>

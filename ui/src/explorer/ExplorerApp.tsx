@@ -19,7 +19,6 @@ const noHoverAction = () => {};
 const emptyArticles: CoverageArticle[] = [];
 const emptyStories: MappedStory[] = [];
 const emptyPublishers: Record<string, PublisherCount[]> = {};
-const emptyRanks: Readonly<Record<string, number>> = {};
 
 export function ExplorerApp() {
   const [data, setData] = useState<{
@@ -150,7 +149,9 @@ export function NewsExplorer({
     ]),
   ), [storyMarkets]);
   const hasReach = Object.values(storyMarkets ?? {}).some(market => market.weightedArticles > 0);
-  const worldRank = story ? worldStories.indexOf(story) + 1 : 0;
+  const worldRanks = useMemo(() => new Map(
+    worldStories.map((item, index) => [item.id, index + 1]),
+  ), [worldStories]);
   const feedRef = useRef<HTMLDivElement>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
   const previousCountry = useRef(country);
@@ -236,6 +237,7 @@ export function NewsExplorer({
             {!visibleStories.length && <p className="state-empty">No multi-country stories in this feed.</p>}
             {visibleStories.map((item, index) => {
               const selected = story?.id === item.id;
+              const worldRank = worldRanks.get(item.id);
               const markets = marketCoverage.get(item.id)!;
               return (
                 <CoverageRow
@@ -248,7 +250,7 @@ export function NewsExplorer({
                     <strong><Headline title={item.title} /></strong>{' '}
                     <span className="story-rank">{storyRankLabel(index + 1, placeName)}</span>
                   </>}
-                  rankAction={country && selected && worldRank > 0 && (
+                  rankAction={country && worldRank !== undefined && (
                     <button type="button" className="world-rank" onClick={() => showWorldwide(item)}>
                       {storyRankLabel(worldRank)} <span aria-hidden="true">🌐</span>
                     </button>
@@ -278,11 +280,9 @@ export function NewsExplorer({
               publishersByCountry={globePublishers}
               usStatePublishers={usCoverage && (story ? usCoverage.get(story.id)!.publishers : emptyPublishers)}
               storyArticles={story?.articles ?? emptyArticles}
-              storyCountryRanks={story ? countryRankings.ranks.get(story.id) ?? emptyRanks : emptyRanks}
-              storyStateRanks={story ? stateRankings?.ranks.get(story.id) : undefined}
               highlightedCountryId={highlightedCountryId}
               selectedCountry={country}
-              onCountrySelect={selectCountry}
+              onCountrySelect={next => selectCountry(next, storyExpanded ? story?.id : null)}
               onCountryHover={noHoverAction}
             />
           </div>

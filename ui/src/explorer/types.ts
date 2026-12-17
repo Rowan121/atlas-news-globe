@@ -44,8 +44,6 @@ export interface GlobeViewProps {
   publishersByCountry: Record<string, PublisherCount[]>;
   usStatePublishers?: Record<string, PublisherCount[]>;
   storyArticles: CoverageArticle[];
-  storyCountryRanks: Readonly<Record<string, number>>;
-  storyStateRanks?: Readonly<Record<string, number>>;
   geography: CoverageGeography | 'brand-reach';
   reachYear?: number;
   selectedCountry: FeedLocation | null;
