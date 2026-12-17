@@ -1,6 +1,6 @@
 import { useId, useRef, useState, type ReactNode } from 'react';
 import { CountrySources } from './CountrySources';
-import { countryDisplayName, countryFlag } from './country-display';
+import { countryDisplayName, countryFlag, placeNameInSentence, storyRankLabel } from './country-display';
 import type { Country } from './types';
 import type { StoryMarkets } from './market-reach';
 
@@ -75,9 +75,9 @@ export function CountryRankings({ markets, names, ranks, feedSizes, tiedLocation
     <section className="nested-countries" aria-label="Countries by story rank" ref={listRef}>
       {visibleIds.map(id => {
         const name = countryDisplayName(id, names[id] ?? id);
-        const label = `#${ranks[id]} ${name}`;
+        const label = storyRankLabel(ranks[id], name);
         const count = feedSizes[id];
-        const rankDetail = `#${ranks[id]} of ${count} tracked ${count === 1 ? 'story' : 'stories'} in ${name}.`
+        const rankDetail = `#${ranks[id]} of ${count} tracked ${count === 1 ? 'story' : 'stories'} in ${placeNameInSentence(name)}.`
           + (tiedLocations?.has(id) ? ' Coverage scores are tied. Edition order breaks the tie.' : '');
         return (
           <div className={currentCountryId === id ? 'outlet-row country-sources-row' : 'outlet-row'} key={id}>

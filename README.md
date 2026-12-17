@@ -4,13 +4,13 @@ Atlas is an interactive globe for exploring how the same news story ranks in dif
 
 **[Open the live globe →](https://rowancooper.me/projects/atlas-news/)**
 
-![A headline and its country rankings beside a globe showing coverage bars across North America](docs/atlas-globe.png)
+![A story’s country rankings with the United States highlighted on the globe](docs/atlas-globe.png)
 
 Open a story’s country list and hover over a place to turn the globe toward it. Select the country, expand the headline, and click **See sources** to read the original articles.
 
 ## What the rankings mean
 
-Atlas refreshes hourly. A story enters the explorer when its coverage maps to at least two countries. The global list favors stories covered across more countries and outlets. Country rankings combine article counts with surveyed publisher reach where available. Map bars show coverage volume. These rankings estimate local interest. Publisher reach estimates cover the outlet’s entire weekly audience. Where publishers publish a most-read chart or a view count, the sources panel links to the evidence.
+Atlas refreshes hourly. A story enters the explorer when its coverage maps to at least two countries. The global list favors stories covered across more countries and outlets. Country rankings combine article counts with surveyed publisher reach where available. The globe starts in gray. Select a country to see local coverage, with deeper shading where local outlets published more articles about the story. These rankings estimate local interest. Publisher reach estimates cover the outlet’s entire weekly audience. Where publishers publish a most-read chart or a view count, the sources panel links to the evidence.
 
 ## Run locally
 

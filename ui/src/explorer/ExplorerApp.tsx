@@ -12,7 +12,7 @@ import { buildMarketCoverage, type ReachSurvey } from './market-reach';
 import type { FeedLocation, PublisherCount } from './types';
 import { getUsCoverage } from './us-coverage';
 import { rankLocationFeeds } from './location-rankings';
-import { countryDisplayName, placeNameInSentence } from './country-display';
+import { countryDisplayName, placeNameInSentence, storyRankLabel } from './country-display';
 import { flagTheme } from './flag-theme';
 
 const noHoverAction = () => {};
@@ -245,12 +245,12 @@ export function NewsExplorer({
                   expanded={selected && storyExpanded}
                   onToggle={() => toggleStory(item)}
                   heading={<>
-                    <strong><Headline title={item.title} /></strong>
-                    <span className="story-rank">#{index + 1}</span>
+                    <strong><Headline title={item.title} /></strong>{' '}
+                    <span className="story-rank">{storyRankLabel(index + 1, placeName)}</span>
                   </>}
                   rankAction={country && selected && worldRank > 0 && (
                     <button type="button" className="world-rank" onClick={() => showWorldwide(item)}>
-                      #{worldRank} worldwide <span aria-hidden="true">🌐</span>
+                      {storyRankLabel(worldRank)} <span aria-hidden="true">🌐</span>
                     </button>
                   )}
                 >

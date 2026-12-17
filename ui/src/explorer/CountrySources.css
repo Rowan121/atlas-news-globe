@@ -22,6 +22,14 @@
   line-height: 1.1;
   white-space: nowrap;
 }
+@container (max-width: 420px) {
+  .country-sources-row { grid-template-columns: minmax(0, 1fr) }
+  .country-sources-trigger {
+    grid-area: 2 / 1;
+    justify-self: start;
+    margin: 0 var(--feed-inset) 12px;
+  }
+}
 .country-sources-trigger:hover, .country-sources-trigger[aria-expanded=true] { background: #093e79 }
 .country-sources-trigger:focus-visible { outline: 3px solid #154a78; outline-offset: 2px }
 .country-sources-panel {

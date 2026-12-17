@@ -12,15 +12,11 @@ import type {
 } from '@maplibre/maplibre-gl-style-spec';
 import type { FeatureCollection, Geometry } from 'geojson';
 import type { Country, GlobeViewProps } from './types';
-import { highlightCountry } from './country-highlight';
 import { flagTheme } from './flag-theme';
-import { countryColor } from './country-color';
-import { countryDisplayName, countryFlag } from './country-display';
+import { countryDisplayName, countryFlag, storyRankLabel } from './country-display';
 import { indexRegions, regionalCoverage, type RegionIndex, type RegionBoundaries } from './regional-coverage';
 import {
-  BAR_ANIMATION_ID,
   buildCountryGrid,
-  coverageBars,
   initialCoverageCenter,
   type CountryGrid,
 } from './coverage-bars';
@@ -30,26 +26,8 @@ import './GlobeView.css';
 const SOURCE_ID = 'atlas-countries';
 const FILL_ID = 'atlas-country-fill';
 const BORDER_ID = 'atlas-country-borders';
-const GRID_SOURCE_ID = 'atlas-global-grid';
-const BARS_SOURCE_ID = 'atlas-coverage-bars';
-const BARS_ID = 'atlas-coverage-columns';
-// The national, state and regional layers all refer back to the same country.
-const OWNER_COUNTRY: ExpressionSpecification = [
-  'case', ['has', 'stateCode'], 'USA', ['coalesce', ['get', 'parentCountryId'], ['get', 'atlasId']],
-];
-const SELECTED_COUNTRY: ExpressionSpecification = ['string', ['feature-state', 'selectedCountry'], ''];
-const HIGHLIGHTED_BAR: ExpressionSpecification = [
-  '==', ['string', ['feature-state', 'highlightCountry'], ''], OWNER_COUNTRY,
-];
-const SHOW_COVERAGE: ExpressionSpecification = [
-  'any', ['==', SELECTED_COUNTRY, ''], ['==', SELECTED_COUNTRY, OWNER_COUNTRY], HIGHLIGHTED_BAR,
-];
-const STATES_SOURCE_ID = 'atlas-us-states';
-const STATES_FILL_ID = 'atlas-state-fill';
-const STATES_BORDERS_ID = 'atlas-state-borders';
 const REGIONS_SOURCE_ID = 'atlas-local-regions';
 const REGIONS_FILL_ID = 'atlas-region-fill';
-const COUNTRY_BASE_ID = 'atlas-countrywide-coverage';
 const INITIAL_CENTER: [number, number] = [12, 25];
 
 // MapLibre 6 ships its worker as an external ES module; include it in the Vite
@@ -65,7 +43,7 @@ type CountryProperties = Record<string, unknown> & {
 
 function globeZoom(container: HTMLElement, latitude = INITIAL_CENTER[1]) {
   // MapLibre's perspective globe projects smaller than its world-size diameter.
-  // This fit targets an approximately 86% disk, leaving room for rim columns.
+  // This fit targets an approximately 86% disk, leaving room around the rim.
   const diameter =
     Math.max(240, Math.min(container.clientWidth, container.clientHeight)) *
     1.06;
@@ -91,7 +69,6 @@ function reduceMotion() {
 function createStyle(): StyleSpecification {
   return {
     version: 8,
-    state: { countryView: { default: false } },
     projection: { type: 'globe' },
     sky: {
       'sky-color': '#f5f6f7',
@@ -100,12 +77,6 @@ function createStyle(): StyleSpecification {
       'sky-horizon-blend': 0,
       'horizon-fog-blend': 0,
       'atmosphere-blend': 0,
-    },
-    light: {
-      anchor: 'viewport',
-      color: '#ffffff',
-      intensity: 0.42,
-      position: [1.5, 135, 35],
     },
     sources: {},
     layers: [
@@ -151,7 +122,6 @@ function countryCollection(
         id: String(id),
         properties: {
           atlasId: String(id),
-          countryColor: countryColor(String(id)),
           atlasName: countryDisplayName(String(id), String(source.NAME_EN || source.ADMIN)),
           atlasLongitude: Number(source.LABEL_X),
           atlasLatitude: Number(source.LABEL_Y),
@@ -181,44 +151,34 @@ function paintCountries(map: MapLibreMap) {
   ] as ExpressionSpecification);
 }
 
-function syncCoverage(
-  map: MapLibreMap, countries: CountryGrid, states: CountryGrid, props: GlobeViewProps,
-  onBarsChanged: (bars: ReturnType<typeof coverageBars>) => void,
-  regional?: ReturnType<typeof regionalCoverage>,
-) {
-  const localPublishers = props.usStatePublishers;
-  const stateCoverage = localPublishers && states.some(row => localPublishers[row.country.id]?.length)
-    ? { grid: states, publishers: localPublishers }
-    : undefined;
-  if (map.getLayer(STATES_FILL_ID)) {
-    const visibility = stateCoverage || (localPublishers && props.selectedCountry?.id === 'USA') ? 'visible' : 'none';
-    map.setLayoutProperty(STATES_FILL_ID, 'visibility', visibility);
-    map.setLayoutProperty(STATES_BORDERS_ID, 'visibility', visibility);
-  }
-  const bars = map.getSource(BARS_SOURCE_ID) as GeoJSONSource | undefined;
-  const national = regional?.countries.size
-    ? countries.filter(row => !regional.countries.has(row.country.id))
-    : countries;
-  const data = coverageBars(national, props.publishersByCountry, stateCoverage);
-  if (regional?.grid.length) {
-    data.features.push(...coverageBars(regional.grid, regional.publishers).features);
-  }
-  onBarsChanged(data);
-  const barsUpdated = bars?.setData(data);
-  const boundaries = map.getSource(REGIONS_SOURCE_ID) as GeoJSONSource | undefined;
-  boundaries?.setData({
+function localCoverage(
+  selectedId: string | undefined,
+  states: Awaited<ReturnType<typeof loadStateBoundaries>> | undefined,
+  statePublishers: GlobeViewProps['usStatePublishers'],
+  regional: ReturnType<typeof regionalCoverage> | undefined,
+): FeatureCollection {
+  if (!selectedId) return { type: 'FeatureCollection', features: [] };
+  const us = selectedId === 'USA';
+  const publishers = us ? statePublishers : regional?.publishers;
+  if (!publishers) return { type: 'FeatureCollection', features: [] };
+  const features = us ? states?.features : regional?.boundaries.features.filter(
+    feature => feature.properties.parentCountryId === selectedId,
+  );
+  const color = flagTheme(selectedId)['--flag-primary'];
+  return {
     type: 'FeatureCollection',
-    features: (regional?.boundaries.features ?? []).map(feature => ({
-      ...feature, id: BAR_ANIMATION_ID,
-      properties: { ...feature.properties, countryColor: countryColor(String(feature.properties.parentCountryId)) },
-    })),
-  });
-  if (map.getLayer(COUNTRY_BASE_ID)) {
-    const baseCountries = [...(regional?.countries ?? [])];
-    if (stateCoverage && props.publishersByCountry.USA?.length) baseCountries.push('USA');
-    map.setFilter(COUNTRY_BASE_ID, ['in', ['get', 'atlasId'], ['literal', baseCountries]]);
-  }
-  return barsUpdated;
+    features: (features ?? []).map(({ geometry, properties }) => {
+      const code = 'atlasId' in properties ? properties.atlasId : properties.code;
+      const articleCount = publishers[code]?.reduce((total, p) => total + p.articleCount, 0) ?? 0;
+      return {
+        type: 'Feature', geometry,
+        properties: {
+          parentCountryId: selectedId, color, articleCount,
+          ...(us ? { stateCode: code, atlasName: properties.name } : {}),
+        },
+      };
+    }),
+  };
 }
 
 async function loadStateBoundaries(signal: AbortSignal) {
@@ -242,16 +202,14 @@ export function GlobeView(props: GlobeViewProps) {
   const previewOrigin = useRef<{center: [number, number]; zoom: number} | null>(null);
   const selectedIdRef = useRef<string | null>(null);
   const gridRef = useRef<CountryGrid>([]);
-  const stateGridRef = useRef<CountryGrid>([]);
+  const [states, setStates] = useState<Awaited<ReturnType<typeof loadStateBoundaries>>>();
   const [regionIndex, setRegionIndex] = useState<RegionIndex>();
-  const [currentBars, setCurrentBars] = useState<ReturnType<typeof coverageBars>>();
-  const barsUpdated = useRef<Promise<void> | undefined>(undefined);
+  const selectedId = props.selectedCountry?.id;
   const regional = useMemo(
-    () => regionIndex ? regionalCoverage(regionIndex, props.storyArticles) : undefined,
-    [regionIndex, props.storyArticles],
+    () => regionIndex && selectedId && selectedId !== 'USA'
+      ? regionalCoverage(regionIndex, props.storyArticles) : undefined,
+    [regionIndex, props.storyArticles, selectedId],
   );
-  const regionalRef = useRef(regional);
-  regionalRef.current = regional;
   const initialCenterRef = useRef<[number, number]>(INITIAL_CENTER);
   const foundCenterRef = useRef(false);
   const [ready, setReady] = useState(false);
@@ -275,7 +233,7 @@ export function GlobeView(props: GlobeViewProps) {
     hoveredIdRef.current = null;
     selectedIdRef.current = null;
     setTooltip(null);
-    stateGridRef.current = [];
+    setStates(undefined);
     setRegionIndex(undefined);
     foundCenterRef.current = false;
     initialCenterRef.current = INITIAL_CENTER;
@@ -321,7 +279,9 @@ export function GlobeView(props: GlobeViewProps) {
       setReady(true);
     });
     map.touchZoomRotate.disableRotation();
-    const stateBoundaries = loadStateBoundaries(controller.signal).catch(() => null);
+    void loadStateBoundaries(controller.signal)
+      .then(collection => { if (!disposed) setStates(collection); })
+      .catch(() => { /* Country selection still works without state boundaries. */ });
     // The optional registry can arrive after the globe. Only regions with a matched
     // article need geometry in MapLibre's tile worker for the current story.
     void fetch(`${import.meta.env.BASE_URL}data/coverage-regions.json`, { signal: controller.signal })
@@ -354,7 +314,7 @@ export function GlobeView(props: GlobeViewProps) {
           source: SOURCE_ID,
           paint: {
             'fill-color': '#d4dbd9',
-            'fill-opacity': 1,
+            'fill-opacity': ['case', ['boolean', ['feature-state', 'selected'], false], 0.58, 1],
             'fill-color-transition': { duration: reduceMotion() ? 0 : 180 },
           },
         });
@@ -377,46 +337,6 @@ export function GlobeView(props: GlobeViewProps) {
         });
         const grid = buildCountryGrid(countries);
         gridRef.current = grid;
-        // A muted land texture makes the global lattice visible even in areas with no reporting.
-        map.addSource(GRID_SOURCE_ID, {
-          type: 'geojson',
-          tolerance: 0.1,
-          data: {
-            type: 'FeatureCollection',
-            features: grid.flatMap(({ cells }) =>
-              cells.map(({ geometry }) => ({
-                type: 'Feature' as const,
-                properties: {},
-                geometry,
-              })),
-            ),
-          },
-        });
-        map.addLayer(
-          {
-            id: 'atlas-land-texture',
-            type: 'fill',
-            source: GRID_SOURCE_ID,
-            paint: {
-              'fill-color': '#a5b4b1',
-              'fill-opacity': 0.55,
-              'fill-antialias': true,
-            },
-          },
-          BORDER_ID,
-        );
-        // A flat national surface preserves countrywide coverage even when the
-        // only precise evidence for this story belongs to a few local regions.
-        map.addLayer({
-          id: COUNTRY_BASE_ID, type: 'fill', source: SOURCE_ID,
-          filter: ['==', ['get', 'atlasId'], ''],
-          paint: {
-            'fill-color': ['get', 'countryColor'],
-            'fill-opacity': ['case', ['any', ['boolean', ['feature-state', 'selected'], false],
-              ['boolean', ['feature-state', 'preview'], false]], 0,
-              ['case', ['boolean', ['global-state', 'countryView'], false], 0, 0.28]],
-          },
-        }, BORDER_ID);
         const publishers = propsRef.current.publishersByCountry;
         if (Object.keys(publishers).length) {
           initialCenterRef.current = initialCoverageCenter(grid, publishers);
@@ -427,40 +347,22 @@ export function GlobeView(props: GlobeViewProps) {
             zoom: previousFitZoom,
           });
         }
-        map.addSource(BARS_SOURCE_ID, {
-          type: 'geojson',
-          tolerance: 0.1,
-          data: coverageBars(grid, publishers),
-        });
-        map.addLayer({
-          id: BARS_ID,
-          type: 'fill-extrusion',
-          source: BARS_SOURCE_ID,
-          paint: {
-            'fill-extrusion-color': ['case', HIGHLIGHTED_BAR, '#ffc34d', SHOW_COVERAGE, ['get', 'countryColor'], '#b5c0bd'],
-            'fill-extrusion-height': [
-              '*', ['case', HIGHLIGHTED_BAR, 5.5, SHOW_COVERAGE, ['number', ['feature-state', 'rise'], 0], 0],
-              ['interpolate', ['linear'], ['get', 'articleCount'],
-                1, 55_000, 3, 95_000, 7, 150_000, 16, 220_000, 40, 310_000],
-            ],
-            'fill-extrusion-base': 0,
-            'fill-extrusion-opacity': 1,
-            'fill-extrusion-vertical-gradient': false,
-          },
-        });
         map.addSource(REGIONS_SOURCE_ID, {
           type: 'geojson', tolerance: 0.045, data: {type: 'FeatureCollection', features: []},
         });
         map.addLayer({
           id: REGIONS_FILL_ID, type: 'fill', source: REGIONS_SOURCE_ID,
-          paint: { 'fill-color': ['get', 'countryColor'], 'fill-opacity': ['case', SHOW_COVERAGE, 0.24, 0] },
-        }, BARS_ID);
+          paint: {
+            'fill-color': ['get', 'color'],
+            'fill-opacity': ['interpolate', ['linear'], ['get', 'articleCount'],
+              0, 0, 1, 0.3, 3, 0.45, 7, 0.6, 16, 0.8, 40, 1],
+          },
+        }, BORDER_ID);
         map.addLayer({
           id: 'atlas-region-borders', type: 'line', source: REGIONS_SOURCE_ID,
-          paint: { 'line-color': '#806c5e', 'line-opacity': ['case', SHOW_COVERAGE, 0.68, 0],
+          paint: { 'line-color': '#f5f6f7', 'line-opacity': 0.8,
             'line-width': ['interpolate', ['linear'], ['zoom'], 0, 0.35, 5, 0.95] },
-        }, BARS_ID);
-        syncCoverage(map, grid, stateGridRef.current, propsRef.current, setCurrentBars, regionalRef.current);
+        }, BORDER_ID);
         paintCountries(map);
         if (propsRef.current.selectedCountry) {
           selectedIdRef.current = propsRef.current.selectedCountry.id;
@@ -481,52 +383,15 @@ export function GlobeView(props: GlobeViewProps) {
           setTooltip(null);
         };
         const byCountry = new Map(grid.map(({ country }) => [country.id, country]));
-        const usa = byCountry.get('USA');
         const clickedCountry = (feature: MapGeoJSONFeature | undefined) => {
-          if (feature?.properties?.stateCode) return usa;
           if (feature?.properties?.parentCountryId) return byCountry.get(String(feature.properties.parentCountryId));
           return countryFromFeature(feature);
         };
-        void stateBoundaries.then(collection => {
-          if (disposed || !collection || !usa) return;
-          const boundaries: FeatureCollection<Geometry, CountryProperties> = {
-            type: 'FeatureCollection',
-            features: collection.features.map(({ geometry, properties: {code, name} }) => ({
-              type: 'Feature', geometry, properties: {
-                atlasId: code, atlasName: name, stateCode: code,
-                atlasLongitude: usa.coordinates[0], atlasLatitude: usa.coordinates[1],
-              },
-            })),
-          };
-          stateGridRef.current = buildCountryGrid(boundaries, 0.68);
-          map.addSource(STATES_SOURCE_ID, {
-            type: 'geojson', data: boundaries, tolerance: 0.06,
-            attribution: '<a href="https://www.census.gov/geographies/mapping-files/time-series/geo/cartographic-boundary.html">U.S. Census Bureau</a>',
-          });
-          // A transparent polygon makes gray (unmatched) states individually hoverable.
-          map.addLayer({
-            id: STATES_FILL_ID, type: 'fill', source: STATES_SOURCE_ID,
-            paint: { 'fill-color': '#d4dbd9', 'fill-opacity': 0 },
-          }, BARS_ID);
-          map.addLayer({
-            id: STATES_BORDERS_ID, type: 'line', source: STATES_SOURCE_ID,
-            paint: { 'line-color': '#718483', 'line-opacity': 0.8,
-              'line-width': ['interpolate', ['linear'], ['zoom'], 0, 0.35, 5, 1] },
-          }, BARS_ID);
-          syncCoverage(map, grid, stateGridRef.current, propsRef.current, setCurrentBars, regionalRef.current);
-        });
         const featureAt = (point: { x: number; y: number }) => {
-          const layers = [BARS_ID, REGIONS_FILL_ID, FILL_ID];
-          if (map.getLayer(STATES_FILL_ID)) layers.push(STATES_FILL_ID);
-          const features = map.queryRenderedFeatures([point.x, point.y], { layers });
-          if (propsRef.current.selectedCountry?.id === 'USA') {
-            const state = features.find(f => f.properties.stateCode);
-            if (state) return state;
-          }
-          return (
-            features.find((feature) => feature.layer.id === BARS_ID) ??
-            features.find((feature) => feature.layer.id === STATES_FILL_ID || feature.layer.id === REGIONS_FILL_ID) ?? features[0]
-          );
+          const features = map.queryRenderedFeatures([point.x, point.y], { layers: [REGIONS_FILL_ID, FILL_ID] });
+          return features.find(feature => feature.layer.id === REGIONS_FILL_ID &&
+            feature.properties.parentCountryId === propsRef.current.selectedCountry?.id)
+            ?? features.find(feature => feature.layer.id === FILL_ID);
         };
         map.on('mousemove', (event) => {
           if (map.isMoving()) return;
@@ -599,7 +464,6 @@ export function GlobeView(props: GlobeViewProps) {
   useEffect(() => {
     const map = mapRef.current;
     if (map && ready) {
-      barsUpdated.current = syncCoverage(map, gridRef.current, stateGridRef.current, props, setCurrentBars, regional);
       if (
         !foundCenterRef.current &&
         Object.keys(props.publishersByCountry).length &&
@@ -616,35 +480,14 @@ export function GlobeView(props: GlobeViewProps) {
         });
       }
     }
-  }, [props.publishersByCountry, props.usStatePublishers, props.geography, props.selectedCountry?.id, regional, ready]);
+  }, [props.publishersByCountry, ready]);
 
   useEffect(() => {
-    const map = mapRef.current;
-    if (!map || !ready) return;
-    const series = { source: BARS_SOURCE_ID, id: BAR_ANIMATION_ID };
-    if (reduceMotion()) {
-      map.setFeatureState(series, { rise: 1 });
-      return;
+    const source = mapRef.current?.getSource<GeoJSONSource>(REGIONS_SOURCE_ID);
+    if (ready && source) {
+      void source.setData(localCoverage(selectedId, states, props.usStatePublishers, regional));
     }
-    map.setFeatureState(series, { rise: 0 });
-    let cancelled = false;
-    let frame = 0;
-    let start: number | undefined;
-    const grow = (now: number) => {
-      if (cancelled) return;
-      start ??= now;
-      const fraction = Math.min(1, (now - start) / 700);
-      map.setFeatureState(series, { rise: 1 - (1 - fraction) ** 3 });
-      if (fraction < 1) frame = requestAnimationFrame(grow);
-    };
-    void barsUpdated.current?.then(() => {
-      if (!cancelled) frame = requestAnimationFrame(grow);
-    });
-    return () => {
-      cancelled = true;
-      cancelAnimationFrame(frame);
-    };
-  }, [ready, props.storyArticles, props.selectedCountry]);
+  }, [ready, selectedId, states, props.usStatePublishers, regional]);
 
   useEffect(() => {
     const map = mapRef.current;
@@ -682,11 +525,6 @@ export function GlobeView(props: GlobeViewProps) {
   useEffect(() => {
     const map = mapRef.current;
     if (!map || !ready || !map.getSource(SOURCE_ID)) return;
-    const id = props.selectedCountry?.id ?? '';
-    map.setGlobalStateProperty('countryView', Boolean(id));
-    for (const source of [BARS_SOURCE_ID, REGIONS_SOURCE_ID]) {
-      map.setFeatureState({source, id: BAR_ANIMATION_ID}, {selectedCountry: id});
-    }
     if (selectedIdRef.current)
       map.setFeatureState(
         { source: SOURCE_ID, id: selectedIdRef.current },
@@ -700,37 +538,15 @@ export function GlobeView(props: GlobeViewProps) {
       );
   }, [props.selectedCountry, ready]);
 
-  const selectedCountryId = props.selectedCountry?.id;
-  const previewInCountryView = selectedCountryId ? props.highlightedCountryId : null;
-  useEffect(() => {
-    const map = mapRef.current;
-    if (!ready || !map) return;
-    // Flat extrusion polygons still write depth and flicker against the land at
-    // close zoom. Remove inactive columns from the draw layer altogether.
-    const active = previewInCountryView ? [selectedCountryId, previewInCountryView] : [selectedCountryId];
-    map.setFilter(BARS_ID, selectedCountryId ? ['in', OWNER_COUNTRY, ['literal', active]] : null);
-  }, [ready, selectedCountryId, previewInCountryView]);
-
   useEffect(() => {
     const map = mapRef.current;
     const id = props.highlightedCountryId;
-    if (!ready || !map || !id || !currentBars) return;
-    const row = gridRef.current.find(({ country }) => country.id === id);
-    if (!row) return;
+    if (!ready || !map || !id) return;
     map.setFeatureState({source: SOURCE_ID, id}, {preview: true, flagColor: flagTheme(id)['--flag-primary']});
-    for (const source of [BARS_SOURCE_ID, REGIONS_SOURCE_ID]) {
-      map.setFeatureState({source, id: BAR_ANIMATION_ID}, {highlightCountry: id});
-    }
-    const clearMarkers = highlightCountry(map, currentBars, id, row.country.coordinates);
     return () => {
-      clearMarkers();
-      if (mapRef.current !== map) return;
-      map.setFeatureState({source: SOURCE_ID, id}, {preview: false});
-      for (const source of [BARS_SOURCE_ID, REGIONS_SOURCE_ID]) {
-        map.setFeatureState({source, id: BAR_ANIMATION_ID}, {highlightCountry: ''});
-      }
+      if (mapRef.current === map) map.setFeatureState({source: SOURCE_ID, id}, {preview: false});
     };
-  }, [ready, currentBars, props.highlightedCountryId]);
+  }, [ready, props.highlightedCountryId]);
 
   const place = tooltip?.state?.name ?? tooltip?.country.name;
   const storyRank = tooltip?.state
@@ -738,8 +554,7 @@ export function GlobeView(props: GlobeViewProps) {
     : tooltip && props.storyCountryRanks[tooltip.country.id];
   const width = containerRef.current?.clientWidth ?? 300;
   const height = containerRef.current?.clientHeight ?? 300;
-  const tooltipWidth = Math.min(230, width - 16);
-  const tooltipHeight = storyRank ? 54 : 76;
+  const tooltipWidth = Math.min(295, width - 16);
   const tooltipLeft = tooltip
     ? Math.max(
         8,
@@ -748,20 +563,20 @@ export function GlobeView(props: GlobeViewProps) {
           : tooltip.x - tooltipWidth - 14,
       )
     : 0;
-  const tooltipTop = tooltip
-    ? Math.max(8, Math.min(tooltip.y + 12, height - tooltipHeight - 8))
-    : 0;
+  const tooltipPosition = tooltip && tooltip.y > height / 2
+    ? { bottom: height - tooltip.y + 12 }
+    : { top: (tooltip?.y ?? 0) + 12 };
 
   return (
     <div className={`atlas-globe atlas-globe--${props.mode}`}>
       <div
         ref={containerRef}
         className="atlas-globe-canvas"
-        aria-label="Interactive world globe. Raised bars show article counts for the selected story. Countrywide counts repeat across a country. Local bars show reporting from outlets matched to a state or region. Hover to see the story’s local rank. Drag to rotate, scroll or pinch to zoom, and select a country to browse its stories."
+        aria-label="Interactive world globe. Darker shading within a selected country shows more articles from local outlets covering this story. Hover to see the story’s local rank. Drag to rotate, scroll or pinch to zoom, and select a country to browse its stories."
       />
       {!ready && !failed && (
         <div className="atlas-globe-status" role="status">
-          <span /> Loading the world
+          Loading the world
         </div>
       )}
       {failed && (
@@ -772,11 +587,11 @@ export function GlobeView(props: GlobeViewProps) {
       {tooltip && (
         <div
           className="atlas-globe-tooltip"
-          style={{ left: tooltipLeft, top: tooltipTop, width: tooltipWidth }}
+          style={{ left: tooltipLeft, ...tooltipPosition, width: tooltipWidth }}
         >
           <strong className="atlas-hover-country">
             <span className="country-flag" aria-hidden="true">{countryFlag(tooltip.country.id)}</span>
-            <span>{storyRank ? `#${storyRank} ${place}` : place}</span>
+            <span>{storyRank ? storyRankLabel(storyRank, place) : place}</span>
           </strong>
           {!storyRank && <small className="atlas-hover-empty">This story is unranked here.</small>}
         </div>

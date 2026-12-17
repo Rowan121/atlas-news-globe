@@ -65,3 +65,9 @@ export function placeNameInSentence(name: string): string {
   const bareName = name.replace(/^the /i, '');
   return bareName !== name || namesWithArticle.has(bareName) ? `the ${bareName}` : name;
 }
+
+export function storyRankLabel(rank: number, place?: string | null): string {
+  return place
+    ? `#${rank} story in ${placeNameInSentence(place)}`
+    : `#${rank} story globally`;
+}

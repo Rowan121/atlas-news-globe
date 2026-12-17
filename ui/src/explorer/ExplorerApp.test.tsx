@@ -7,6 +7,7 @@ import {
 } from '@testing-library/react';
 import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 import { NewsExplorer, ExplorerApp } from './ExplorerApp';
+import { placeNameInSentence } from './country-display';
 import { EnglishTitles } from './Headline';
 import {
   prepareStories,
@@ -100,11 +101,11 @@ function expandedPanel(buttonName: string | RegExp) {
 }
 const selectedStory = () => feed().getByRole('button', { current: true });
 const countryButton = (rank: number, country: string) =>
-  feed().getByRole('button', { name: `#${rank} ${country}` });
+  feed().getByRole('button', { name: `#${rank} story in ${placeNameInSentence(country)}` });
 const countryButtons = () => within(feed().getByRole('region', { name: 'Countries by story rank' }))
-  .getAllByRole('button', { name: /#\d+ / });
+  .getAllByRole('button', { name: /^#\d+ story in / });
 const showGlobalButton = () => sidebar().getByRole('button', { name: 'Show global stories' });
-const worldwideButton = (rank: number) => feed().getByRole('button', { name: new RegExp(`#${rank} worldwide`, 'i') });
+const worldwideButton = (rank: number) => feed().getByRole('button', { name: `#${rank} story globally` });
 const storyTitles = () => Array.from(document.querySelectorAll('.news-story strong'), el => el.textContent);
 function fixtureWithRankedCountries() {
   const snapshot = fixture();
@@ -163,6 +164,7 @@ describe('News coverage', () => {
     expect(countryButton(1, 'United States')).toHaveAccessibleDescription(/#1 of 1 tracked story/);
     fireEvent.click(countryButton(1, 'United States'));
     expect(storyTitles()).toEqual(['Energy agreement']);
+    expect(selectedStory()).toHaveAccessibleName('Energy agreement #1 story in the United States');
     expect(worldwideButton(1)).toBeVisible();
     fireEvent.click(screen.getByRole('button', { name: 'Pick Hawaii' }));
     expect(storyTitles()).toEqual(['Energy agreement']);
@@ -188,7 +190,7 @@ describe('News coverage', () => {
   it('opens on the widest reported story and labels its globe without duplicating the headline', () => {
     mount();
     expect(sidebar().getByRole('heading', { name: 'Most read globally' })).toBeVisible();
-    expect(selectedStory()).toHaveTextContent('Energy agreement');
+    expect(selectedStory()).toHaveAccessibleName('Energy agreement #1 story globally');
     expect(selectedStory()).not.toHaveTextContent(/outlets|articles/);
     const globe = within(screen.getByRole('region', { name: 'What are people reading in different places?' }));
     expect(globe.getByText('What are people reading in different places?')).toBeVisible();
@@ -225,8 +227,8 @@ describe('News coverage', () => {
     expect(feed().getByRole('button', { name: /^Energy agreement/ })).toHaveAttribute('aria-expanded', 'false');
     expect(selectedStory()).toHaveTextContent('Rail link');
     expect(within(railPanel).getAllByRole('button')).toHaveLength(2);
-    expect(countryButton(2, 'Canada')).toHaveTextContent('#2 Canada');
-    expect(countryButton(1, 'Japan')).toHaveTextContent('#1 Japan');
+    expect(countryButton(2, 'Canada')).toHaveTextContent('#2 story in Canada');
+    expect(countryButton(1, 'Japan')).toHaveTextContent('#1 story in Japan');
     expect(screen.getByTestId('map')).toHaveAttribute('data-countries', 'CAN,JPN');
     fireEvent.click(selectedStory());
     expect(selectedStory()).toHaveAttribute('aria-expanded', 'false');
@@ -270,7 +272,7 @@ describe('News coverage', () => {
       expect(sidebar().getByRole('heading', { name: name })).toBeVisible();
       expect(storyTitles()).toEqual(titles);
       expect(selectedStory()).toHaveTextContent('Rail link');
-      expect(selectedStory()).toHaveTextContent('#2');
+      expect(selectedStory()).toHaveTextContent(`#2 story in ${name}`);
       expect(worldwideButton(2)).toBeVisible();
       expect(selectedStory()).toHaveAttribute('aria-expanded', 'false');
       expect(feed().queryByRole('region', { name: 'Countries by story rank' })).toBeNull();
@@ -338,7 +340,7 @@ describe('News coverage', () => {
     openPanel(/^Rail link/);
     fireEvent.click(countryButton(1, 'Japan'));
     expect(sidebar().getByRole('heading', { name: 'Japan' })).toBeVisible();
-    expect(selectedStory()).toHaveTextContent('#1');
+    expect(selectedStory()).toHaveTextContent('#1 story in Japan');
     const worldwide = worldwideButton(2);
     expect(worldwide).toHaveTextContent('🌐');
     expect(selectedStory()).not.toContainElement(worldwide);
@@ -346,7 +348,7 @@ describe('News coverage', () => {
     expect(sidebar().getByRole('heading', { name: 'Most read globally' })).toBeVisible();
     expect(storyTitles()).toEqual(['Energy agreement', 'Rail link']);
     expect(selectedStory()).toHaveTextContent('Rail link');
-    expect(selectedStory()).toHaveTextContent('#2');
+    expect(selectedStory()).toHaveTextContent('#2 story globally');
     expect(selectedStory()).toHaveFocus();
     expect(selectedStory()).toHaveAttribute('aria-expanded', 'true');
     expect(countryButton(1, 'Japan')).toBeVisible();
@@ -361,7 +363,7 @@ describe('News coverage', () => {
       expect(storyTitles()).toEqual(['Energy agreement', 'Rail link']);
       expect(selectedStory()).toHaveTextContent('Energy agreement');
       expect(selectedStory()).toHaveAttribute('aria-expanded', 'false');
-      expect(feed().queryByRole('button', { name: '#1 Canada' })).toBeNull();
+      expect(feed().queryByRole('button', { name: '#1 story in Canada' })).toBeNull();
       expect(feed().queryByRole('button', { name: 'See sources' })).toBeNull();
       const map = screen.getByTestId('map');
       expect(map.dataset.selectedCountry).toBe('CAN');
@@ -404,7 +406,7 @@ describe('News coverage', () => {
     const expectPage = (size: number) => {
       const rows = countryButtons();
       expect(rows).toHaveLength(size);
-      rows.forEach((row, i) => expect(row).toHaveTextContent(`#1 ${names[i]}`));
+      rows.forEach((row, i) => expect(row).toHaveTextContent(`#1 story in ${names[i]}`));
     };
     openPanel(/^Energy agreement/);
     expectPage(10);
@@ -435,7 +437,7 @@ describe('News coverage', () => {
     openPanel(/^Energy agreement/);
     const countries = countryButtons();
     expect(countries).toHaveLength(5);
-    ['#1 Canada', '#1 Australia', '#1 Japan', '#1 France', '#2 United States'].forEach((label, index) => {
+    ['#1 story in Canada', '#1 story in Australia', '#1 story in Japan', '#1 story in France', '#2 story in the United States'].forEach((label, index) => {
       expect(countries[index]).toHaveTextContent(label);
     });
     expect(feed().queryByRole('button', { name: /article|publisher/i })).not.toBeInTheDocument();
@@ -576,7 +578,7 @@ it('orders country stories by reach times article volume, then falls back to act
   expect(domestic.getByRole('button', { name: 'See sources' })).toHaveAttribute('aria-expanded', 'false');
   expect(countryButton(3, 'Canada')).toBeVisible();
   expect(domestic.queryByText('Canadian Wire')).not.toBeInTheDocument();
-  expect(feed().queryByRole('button', { name: /worldwide/i })).not.toBeInTheDocument();
+  expect(feed().queryByRole('button', { name: /story globally/i })).not.toBeInTheDocument();
   fireEvent.click(screen.getByRole('button', { name: 'Pick Japan' }));
   expect(feed().queryByRole('button', { name: /^Regional wire report/ })).not.toBeInTheDocument();
   expect(selectedStory()).toHaveTextContent('Rail link');
@@ -626,7 +628,7 @@ it('uses reporting from state-based outlets for the state feed and returns globa
   fireEvent.click(screen.getByRole('button', { name: 'Pick United States' }));
   fireEvent.click(screen.getByRole('button', { name: 'Pick Hawaii' }));
   expect(sidebar().getByRole('heading', { name: 'Hawaii' })).toBeVisible();
-  expect(selectedStory()).toHaveTextContent('Rail link');
+  expect(selectedStory()).toHaveAccessibleName('Rail link #1 story in Hawaii');
   expect(selectedStory()).toHaveAttribute('aria-expanded', 'false');
   expect(JSON.parse(screen.getByTestId('map').dataset.stateRanks!)).toEqual({ HI: 1 });
   expect(feed().queryByRole('button', { name: /^Energy agreement/ })).toBeNull();
@@ -637,7 +639,7 @@ it('uses reporting from state-based outlets for the state feed and returns globa
   fireEvent.click(worldwideButton(2));
   expect(sidebar().getByRole('heading', { name: 'Most read globally' })).toBeVisible();
   expect(selectedStory()).toHaveTextContent('Rail link');
-  expect(selectedStory()).toHaveTextContent('#2');
+  expect(selectedStory()).toHaveTextContent('#2 story globally');
   expect(selectedStory()).toHaveAttribute('aria-expanded', 'true');
 });
 
