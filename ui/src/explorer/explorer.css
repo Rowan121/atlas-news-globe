@@ -31,7 +31,7 @@ a { color:inherit }
   flex:1;
   min-height:0;
   display:grid;
-  grid-template-columns:clamp(330px,34vw,540px) minmax(0,1fr);
+  grid-template-columns:clamp(360px,47.6vw,756px) minmax(0,1fr);
   grid-template-areas:"feed globe";
 }
 .globe-panel {
@@ -114,6 +114,7 @@ a { color:inherit }
   flex:1;
   min-height:0;
   overflow-y:auto;
+  overflow-anchor:none;
   overscroll-behavior-y:contain;
   scrollbar-gutter:stable;
 }
@@ -229,22 +230,39 @@ a { color:inherit }
   font-weight:400;
   line-height:1;
 }
-.country-toggle[aria-current="location"] {
-  font-size:clamp(19px,1.6vw,24px);
-  font-weight:800;
-  line-height:1.12;
-}
-.country-toggle > span:last-child {
-  transition:font-size .15s ease-out;
-}
-@media (hover:hover) {
-  .country-sources-row:hover > .country-toggle > span:last-child {
-    font-size:clamp(25px,2.1vw,32px);
-    line-height:1.1;
+@media (hover:hover) and (pointer:fine) {
+  .country-toggle {
+    display:grid;
+    grid-template-columns:auto minmax(0,1fr);
+    padding-block:10px;
+  }
+  /* Measure the expanded label in the same cell, so wrapping never moves a hit target. */
+  .country-toggle::after { content:attr(aria-label); visibility:hidden }
+  .country-toggle::after, .country-toggle > span:last-child { grid-area:1/2 }
+  .country-toggle::after,
+  .country-sources-row.can-hover:hover > .country-toggle > span:last-child,
+  .country-toggle.is-lifting > span:last-child {
+    font-size:clamp(26px,2.55vw,40px);
+    line-height:1.08;
     font-weight:800;
     letter-spacing:-.035em;
     text-wrap:balance;
   }
+  .country-sources-row.can-hover:hover > .country-toggle:not(.is-lifting) > span:last-child {
+    transform-origin:left center;
+    animation:rank-pop .14s ease-out;
+  }
+}
+@keyframes rank-pop {
+  from { transform:scale(.82) }
+  to { transform:scale(1) }
+}
+.country-toggle.is-lifting {
+  position:relative;
+  z-index:2;
+  background:color-mix(in srgb,var(--flag-primary) 15%,white);
+  box-shadow:inset 4px 0 var(--flag-primary), 0 5px 18px rgb(24 34 44/.13);
+  pointer-events:none;
 }
 .countries-see-more {
   display:block;
@@ -273,7 +291,7 @@ a { color:inherit }
   .news-story { padding-block:19px }
 }
 @media(max-height:480px) and (orientation:landscape) {
-  .atlas-workspace { grid-template-columns:minmax(0,44%) minmax(0,1fr); grid-template-rows:minmax(0,1fr); grid-template-areas:"feed globe" }
+  .atlas-workspace { grid-template-columns:minmax(0,48%) minmax(0,1fr); grid-template-rows:minmax(0,1fr); grid-template-areas:"feed globe" }
   .news-sidebar { border:0; border-inline-end:1px solid var(--line) }
   .feed-heading, .globe-heading { padding-block-start:14px }
   .feed-heading { padding-block-end:10px }

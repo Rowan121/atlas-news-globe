@@ -3,13 +3,10 @@
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
 }
-.country-sources-row:is(:hover, :focus-within, :has(> .country-sources-trigger[aria-expanded="true"])) {
+.country-sources-row.can-hover:hover,
+.nested-countries:not(:hover) > .country-sources-row:has(:focus-visible) {
   background: color-mix(in srgb, var(--flag-primary) 12%, white);
   box-shadow: inset 4px 0 var(--flag-primary);
-}
-.country-sources-row:has(> .country-toggle[aria-current="location"]) {
-  background: color-mix(in srgb, var(--flag-primary) 27%, white);
-  box-shadow: inset 5px 0 var(--flag-primary);
 }
 .country-sources-row > .country-toggle {
   align-self: stretch;
@@ -34,10 +31,11 @@
 }
 /* Keep the button's space reserved so the row stays put as the pointer crosses it. */
 @media (hover: hover) and (pointer: fine) {
-  .country-sources-row:not(:hover, :focus-within) > .country-toggle:not([aria-current]) + .country-sources-trigger[aria-expanded="false"] {
+  .country-sources-row:not(.can-hover:hover, :focus-within) > .country-sources-trigger[aria-expanded="false"] {
     visibility: hidden;
   }
 }
+.country-toggle.is-lifting + .country-sources-trigger { visibility: hidden }
 @container (max-width: 420px) {
   .country-sources-row > .country-toggle {
     padding-inline-start: 14px;

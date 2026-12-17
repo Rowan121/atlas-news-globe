@@ -54,10 +54,17 @@ export function CountryRankings({ markets, names, ranks, feedSizes, tiedLocation
   currentCountryId?: string;
   surveyYear?: number;
   onCountryPreview: (id: string) => void;
-  onCountrySelect: (country: Pick<Country, 'id' | 'name'>, linkTop: number) => void;
+  onCountrySelect: (country: Pick<Country, 'id' | 'name'>, link: HTMLButtonElement) => void;
 }) {
   const [limit, setLimit] = useState(COUNTRIES_PER_PAGE);
   const listRef = useRef<HTMLElement>(null);
+  // A new feed can put an unrelated row beneath a stationary pointer. Wait for
+  // intentional movement before letting that row take over the globe.
+  const [canHover, setCanHover] = useState(!currentCountryId);
+  const startHover = (id: string) => {
+    setCanHover(true);
+    onCountryPreview(id);
+  };
   const ranked = Object.entries(markets).sort(([a, first], [b, second]) =>
     ranks[a] - ranks[b] || second.articleCount - first.articleCount || second.publishers.length - first.publishers.length ||
     (names[a] ?? a).localeCompare(names[b] ?? b, 'en'));
@@ -81,15 +88,17 @@ export function CountryRankings({ markets, names, ranks, feedSizes, tiedLocation
         const rankDetail = `#${ranks[id]} of ${count} tracked ${count === 1 ? 'story' : 'stories'} in ${placeNameInSentence(name)}.`
           + (tiedLocations?.has(id) ? ' Coverage scores are tied. Edition order breaks the tie.' : '');
         return (
-          <div key={id} className="outlet-row country-sources-row" style={flagTheme(id)}
-            onPointerEnter={event => { if (event.pointerType !== 'touch') onCountryPreview(id); }}
+          <div key={id} className={`outlet-row country-sources-row${canHover ? ' can-hover' : ''}`} style={flagTheme(id)}
+            onPointerEnter={event => { if (canHover && event.pointerType !== 'touch') onCountryPreview(id); }}
+            onPointerMove={canHover ? undefined : event => { if (event.pointerType !== 'touch') startHover(id); }}
+            onWheel={canHover ? undefined : () => startHover(id)}
             onFocus={event => {
               if (!event.currentTarget.contains(event.relatedTarget)) onCountryPreview(id);
             }}>
             <button type="button" className="country-toggle" aria-label={label}
               title={rankDetail} aria-description={rankDetail}
               aria-current={currentCountryId === id ? 'location' : undefined}
-              onClick={event => onCountrySelect({ id, name }, event.currentTarget.getBoundingClientRect().top)}>
+              onClick={event => onCountrySelect({ id, name }, event.currentTarget)}>
               <span className="country-flag" aria-hidden="true">{countryFlag(id)}</span>
               <span>{label}</span>
             </button>

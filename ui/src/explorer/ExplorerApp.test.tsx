@@ -259,7 +259,7 @@ describe('News coverage', () => {
     expect(map).not.toHaveAttribute('data-highlighted-country');
   });
 
-  it('opens the same story at its local rank, collapsed and focused, when following a country link', () => {
+  it('keeps the same story open and focused at its local rank across country links', () => {
     const snapshot = fixture();
     snapshot.stories.push({
       id: 'japan-lead', title: 'Tokyo update', localOnly: true,
@@ -280,12 +280,11 @@ describe('News coverage', () => {
       expect(selectedStory()).toHaveTextContent('Rail link');
       expect(selectedStory()).toHaveTextContent(`#2 story in ${name}`);
       expect(worldwideButton(2)).toBeVisible();
-      expect(selectedStory()).toHaveAttribute('aria-expanded', 'false');
-      expect(feed().queryByRole('region', { name: 'Countries by story rank' })).toBeNull();
+      expect(selectedStory()).toHaveAttribute('aria-expanded', 'true');
+      expect(feed().getByRole('region', { name: 'Countries by story rank' })).toBeVisible();
       expect(selectedStory()).toHaveFocus();
       expect(map.dataset.selectedCountry).toBe(id);
       expect(map.dataset.publishers).toBe(bars);
-      openPanel(/^Rail link/);
       expect(countryButton(2, 'Canada')).toBeVisible();
       expect(countryButton(2, 'Japan')).toBeVisible();
       expect(countryButton(2, name)).toHaveAttribute('aria-current', 'location');
@@ -293,7 +292,25 @@ describe('News coverage', () => {
     }
   });
 
-  it('reveals country rows and sources only after the headline opens and resets them on collapse', () => {
+  it('ignores a country that slides under the pointer until the visitor moves or scrolls', () => {
+    mount();
+    openPanel(/^Rail link/);
+    const map = screen.getByTestId('map');
+    fireEvent.click(countryButton(2, 'Canada'));
+    const japan = countryButton(1, 'Japan');
+    fireEvent.pointerEnter(japan, { pointerType: 'mouse' });
+    expect(map).not.toHaveAttribute('data-highlighted-country');
+    fireEvent.pointerMove(japan, { pointerType: 'mouse' });
+    expect(map).toHaveAttribute('data-highlighted-country', 'JPN');
+    fireEvent.click(japan);
+    const canada = countryButton(2, 'Canada');
+    fireEvent.pointerEnter(canada, { pointerType: 'mouse' });
+    expect(map).not.toHaveAttribute('data-highlighted-country');
+    fireEvent.wheel(canada, { deltaY: 25 });
+    expect(map).toHaveAttribute('data-highlighted-country', 'CAN');
+  });
+
+  it('resets open sources on country navigation and on collapse', () => {
     mount();
     openPanel(/^Energy agreement/);
     const usSources = () => feed().getByRole('button', { name: 'See sources in the United States' });
@@ -301,10 +318,7 @@ describe('News coverage', () => {
     expect(feed().getByRole('heading', { name: 'Most read publishers in the United States' })).toBeVisible();
     expect(sidebar().getByRole('heading', { name: 'Most read globally' })).toBeVisible();
     fireEvent.click(countryButton(1, 'Canada'));
-    expect(selectedStory()).toHaveAttribute('aria-expanded', 'false');
-    expect(feed().queryByRole('button', { current: 'location' })).toBeNull();
-    expect(feed().queryByRole('button', { name: /^See sources/ })).toBeNull();
-    openPanel(/^Energy agreement/);
+    expect(selectedStory()).toHaveAttribute('aria-expanded', 'true');
     expect(countryButton(1, 'Canada')).toHaveAttribute('aria-current', 'location');
     expect(usSources()).toHaveAttribute('aria-expanded', 'false');
     fireEvent.click(usSources());
@@ -334,21 +348,21 @@ describe('News coverage', () => {
     expect(feed().getByRole('link', { name: 'Report 4' })).toBeVisible();
   });
 
-  it('scrolls the destination headline to the vertical position of the clicked country link', () => {
+  it('aligns the expanded local story with its previous headline, not the lower country link', () => {
     mount();
     openPanel(/^Rail link/);
     const list = document.getElementById('atlas-feed')!;
     const canada = countryButton(2, 'Canada');
     const heading = selectedStory();
-    // The local headline starts 140px below the link the visitor just clicked.
+    // The same article moves from 180px to 500px in the new feed, before scrolling.
     const rect = (top: number, height: number) => new DOMRect(0, top, 300, height);
     vi.spyOn(list, 'getBoundingClientRect').mockReturnValue(rect(100, 500));
     vi.spyOn(canada, 'getBoundingClientRect').mockReturnValue(rect(360, 44));
-    vi.spyOn(heading, 'getBoundingClientRect').mockReturnValue(rect(500, 80));
+    vi.spyOn(heading, 'getBoundingClientRect').mockReturnValueOnce(rect(180, 80)).mockReturnValue(rect(500, 80));
     list.scrollTop = 50;
     fireEvent.click(canada);
-    expect(selectedStory()).toHaveAttribute('aria-expanded', 'false');
-    expect(list.scrollTop).toBe(190);
+    expect(selectedStory()).toHaveAttribute('aria-expanded', 'true');
+    expect(list.scrollTop).toBe(370);
   });
 
   it('opens a local leader at its own global rank and keeps its country list expanded', () => {

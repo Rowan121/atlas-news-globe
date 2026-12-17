@@ -19,6 +19,8 @@ const noHoverAction = () => {};
 const emptyArticles: CoverageArticle[] = [];
 const emptyStories: MappedStory[] = [];
 const emptyPublishers: Record<string, PublisherCount[]> = {};
+const canAnimate = () => typeof Element.prototype.animate === 'function'
+  && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 export function ExplorerApp() {
   const [data, setData] = useState<{
@@ -117,6 +119,7 @@ export function NewsExplorer({
   const [country, setCountry] = useState<FeedLocation | null>(null);
   const [storyId, setStoryId] = useState<string | null>(null);
   const [storyExpanded, setStoryExpanded] = useState(false);
+  const [countryListVersion, setCountryListVersion] = useState(0);
   const [highlightedCountryId, setHighlightedCountryId] = useState<string | null>(null);
   const placeName = country && (country.state?.name ?? countryDisplayName(country.id, country.name));
   const marketCoverage = useMemo(() => buildMarketCoverage(stories, survey), [stories, survey]);
@@ -155,25 +158,40 @@ export function NewsExplorer({
   const feedRef = useRef<HTMLDivElement>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
   const previousCountry = useRef(country);
-  const countryLinkTop = useRef<number | null>(null);
+  const headlineAnchor = useRef<number | null>(null);
+  const lift = useRef<Animation | null>(null);
+  const cancelLift = useCallback(() => {
+    lift.current?.cancel();
+    lift.current = null;
+  }, []);
+  useEffect(() => cancelLift, [cancelLift]);
 
   useLayoutEffect(() => {
     if (previousCountry.current === country) return;
     previousCountry.current = country;
     const feed = feedRef.current;
     if (!feed) return;
+    const anchor = headlineAnchor.current;
+    headlineAnchor.current = null;
     const row = feed.querySelector<HTMLButtonElement>('.news-story[aria-current="true"]');
     (row ?? headingRef.current)?.focus({ preventScroll: true });
     if (row) {
       const bounds = feed.getBoundingClientRect();
       const headline = row.getBoundingClientRect();
-      // Keep the destination headline at the country link's position when the feed has room.
-      const top = Math.max(bounds.top, Math.min(countryLinkTop.current ?? bounds.top, bounds.bottom - headline.height));
+      // The same headline can have a different rank and a different height in the new feed.
+      const top = Math.max(bounds.top, Math.min(anchor ?? bounds.top, bounds.bottom - headline.height - 44));
       feed.scrollTop += headline.top - top;
+      if (anchor !== null && canAnimate()) {
+        const timing = { duration: 190, easing: 'ease-out' };
+        headingRef.current?.closest('.feed-heading')?.animate([{ opacity: 0.45 }, { opacity: 1 }], timing);
+        feed.querySelector('.nested-countries')?.animate([
+          { clipPath: 'inset(0 0 100% 0)', opacity: 0.4 },
+          { clipPath: 'inset(0)', opacity: 1 },
+        ], timing);
+      }
     } else {
       feed.scrollTo({ top: 0 });
     }
-    countryLinkTop.current = null;
   }, [country]);
 
   useLayoutEffect(() => {
@@ -189,20 +207,46 @@ export function NewsExplorer({
     }
   }, [story?.id, storyExpanded, country]);
 
-  const selectCountry = useCallback((next: FeedLocation, nextStoryId: string | null = null, linkTop: number | null = null) => {
-    countryLinkTop.current = linkTop;
+  const selectCountry = useCallback((next: FeedLocation, nextStoryId: string | null = null, anchor: number | null = null) => {
+    cancelLift();
+    headlineAnchor.current = anchor;
     setHighlightedCountryId(null);
     setCountry({ ...next, name: countryNames[next.id] ?? next.name });
     setStoryId(nextStoryId);
-    setStoryExpanded(false);
-  }, [countryNames]);
+    setStoryExpanded(anchor !== null);
+    // A fresh country list closes any publisher panels left open in the previous feed.
+    if (anchor !== null) setCountryListVersion(version => version + 1);
+  }, [cancelLift, countryNames]);
+  const followRank = (next: FeedLocation, id: string, link: HTMLButtonElement) => {
+    cancelLift();
+    const feed = feedRef.current!;
+    const headline = feed.querySelector('.news-story[aria-expanded="true"]')!;
+    const target = Math.max(feed.getBoundingClientRect().top, headline.getBoundingClientRect().top);
+    const offset = target - link.getBoundingClientRect().top;
+    const open = () => selectCountry(next, id, target);
+    if (offset >= -1 || !canAnimate()) {
+      open();
+      return;
+    }
+    link.classList.add('is-lifting');
+    const motion = link.animate([
+      { transform: 'translateY(0)' }, { transform: `translateY(${offset}px)` },
+    ], { duration: 180, easing: 'cubic-bezier(.2,.75,.25,1)', fill: 'forwards' });
+    lift.current = motion;
+    motion.oncancel = () => link.classList.remove('is-lifting');
+    motion.onfinish = () => {
+      if (lift.current === motion) open();
+    };
+  };
   const showWorldwide = (item?: MappedStory) => {
+    cancelLift();
     setHighlightedCountryId(null);
     setCountry(null);
     setStoryId(item?.id ?? null);
     setStoryExpanded(Boolean(item));
   };
   const toggleStory = (next: MappedStory) => {
+    cancelLift();
     setHighlightedCountryId(null);
     setStoryExpanded(next.id !== story?.id || !storyExpanded);
     setStoryId(next.id);
@@ -256,13 +300,13 @@ export function NewsExplorer({
                     </button>
                   )}
                 >
-                  <CountryRankings markets={markets} names={countryNames}
+                  <CountryRankings key={countryListVersion} markets={markets} names={countryNames}
                     ranks={countryRankings.ranks.get(item.id)!}
                     feedSizes={countryRankings.feedSizes} tiedLocations={countryRankings.tiedLocations.get(item.id)}
                     currentCountryId={country?.state ? undefined : country?.id}
                     surveyYear={survey?.year}
                     onCountryPreview={setHighlightedCountryId}
-                    onCountrySelect={(next, linkTop) => selectCountry(next, item.id, linkTop)} />
+                    onCountrySelect={(next, link) => followRank(next, item.id, link)} />
                 </CoverageRow>
               );
             })}
