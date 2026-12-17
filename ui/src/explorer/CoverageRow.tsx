@@ -53,7 +53,7 @@ export function CountryRankings({ markets, names, ranks, feedSizes, tiedLocation
   tiedLocations?: ReadonlySet<string>;
   currentCountryId?: string;
   surveyYear?: number;
-  onCountryPreview: (id: string | null) => void;
+  onCountryPreview: (id: string) => void;
   onCountrySelect: (country: Pick<Country, 'id' | 'name'>, linkTop: number) => void;
 }) {
   const [limit, setLimit] = useState(COUNTRIES_PER_PAGE);
@@ -83,12 +83,8 @@ export function CountryRankings({ markets, names, ranks, feedSizes, tiedLocation
         return (
           <div key={id} className="outlet-row country-sources-row" style={flagTheme(id)}
             onPointerEnter={event => { if (event.pointerType !== 'touch') onCountryPreview(id); }}
-            onPointerLeave={event => { if (event.pointerType !== 'touch') onCountryPreview(null); }}
             onFocus={event => {
               if (!event.currentTarget.contains(event.relatedTarget)) onCountryPreview(id);
-            }}
-            onBlur={event => {
-              if (!event.currentTarget.contains(event.relatedTarget)) onCountryPreview(null);
             }}>
             <button type="button" className="country-toggle" aria-label={label}
               title={rankDetail} aria-description={rankDetail}

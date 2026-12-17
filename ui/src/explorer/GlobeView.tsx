@@ -507,7 +507,7 @@ export function GlobeView(props: GlobeViewProps) {
       }, 100);
       return () => window.clearTimeout(timer);
     }
-    // Leaving a sidebar row clears its highlight without moving the camera.
+    // Closing a story clears the preview without moving the camera.
     if (!changed) return;
     if (selected && row) {
       map.easeTo({ center: selected.state?.coordinates ?? row.country.coordinates,

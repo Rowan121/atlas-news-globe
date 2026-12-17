@@ -234,6 +234,18 @@ a { color:inherit }
   font-weight:800;
   line-height:1.12;
 }
+.country-toggle > span:last-child {
+  transition:font-size .15s ease-out;
+}
+@media (hover:hover) {
+  .country-sources-row:hover > .country-toggle > span:last-child {
+    font-size:clamp(25px,2.1vw,32px);
+    line-height:1.1;
+    font-weight:800;
+    letter-spacing:-.035em;
+    text-wrap:balance;
+  }
+}
 .countries-see-more {
   display:block;
   width:100%;

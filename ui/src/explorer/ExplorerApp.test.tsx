@@ -239,7 +239,7 @@ describe('News coverage', () => {
     expect(screen.getByTestId('map')).toHaveAttribute('data-countries', 'CAN,JPN');
   });
 
-  it('highlights a country on the globe on pointer hover and keyboard focus without navigating', () => {
+  it('keeps the last country highlighted until another preview or the story closes', () => {
     mount();
     openPanel(/^Rail link/);
     const canada = countryButton(2, 'Canada');
@@ -248,13 +248,15 @@ describe('News coverage', () => {
     fireEvent.pointerEnter(canada, { pointerType: 'mouse' });
     expect(map).toHaveAttribute('data-highlighted-country', 'CAN');
     fireEvent.pointerLeave(canada, { pointerType: 'mouse' });
-    expect(map).not.toHaveAttribute('data-highlighted-country');
+    expect(map).toHaveAttribute('data-highlighted-country', 'CAN');
     fireEvent.focus(japan);
     expect(map).toHaveAttribute('data-highlighted-country', 'JPN');
     fireEvent.blur(japan);
-    expect(map).not.toHaveAttribute('data-highlighted-country');
+    expect(map).toHaveAttribute('data-highlighted-country', 'JPN');
     expect(map).not.toHaveAttribute('data-selected-country');
     expect(selectedStory()).toHaveTextContent('Rail link');
+    fireEvent.click(selectedStory());
+    expect(map).not.toHaveAttribute('data-highlighted-country');
   });
 
   it('opens the same story at its local rank, collapsed and focused, when following a country link', () => {
