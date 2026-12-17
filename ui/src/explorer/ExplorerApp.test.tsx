@@ -18,9 +18,10 @@ import { buildMarketCoverage, type ReachSurvey } from './market-reach';
 import type { Country, GlobeViewProps } from './types';
 
 vi.mock('./GlobeView', () => ({
-  GlobeView: ({ publishersByCountry, onCountrySelect, geography, usStatePublishers, selectedCountry, highlightedCountryId, storyCountryRanks, storyStateRanks }: GlobeViewProps) => (
+  GlobeView: ({ mode, publishersByCountry, onCountrySelect, geography, usStatePublishers, selectedCountry, highlightedCountryId, storyCountryRanks, storyStateRanks }: GlobeViewProps) => (
     <div
       data-testid="map"
+      data-mode={mode}
       data-countries={Object.keys(publishersByCountry).join(',')}
       data-selected-country={selectedCountry?.id}
       data-highlighted-country={highlightedCountryId ?? undefined}
@@ -222,7 +223,10 @@ describe('News coverage', () => {
 
   it('opens one country list at a time and keeps the globe on a story after its list is collapsed', () => {
     mount();
+    const globe = screen.getByTestId('map');
+    expect(globe).toHaveAttribute('data-mode', 'world');
     openPanel(/^Energy agreement/);
+    expect(globe).toHaveAttribute('data-mode', 'story');
     const railPanel = openPanel(/^Rail link/);
     expect(feed().getByRole('button', { name: /^Energy agreement/ })).toHaveAttribute('aria-expanded', 'false');
     expect(selectedStory()).toHaveTextContent('Rail link');
@@ -232,6 +236,7 @@ describe('News coverage', () => {
     expect(screen.getByTestId('map')).toHaveAttribute('data-countries', 'CAN,JPN');
     fireEvent.click(selectedStory());
     expect(selectedStory()).toHaveAttribute('aria-expanded', 'false');
+    expect(globe).toHaveAttribute('data-mode', 'world');
     expect(screen.getByTestId('map')).toHaveAttribute('data-countries', 'CAN,JPN');
   });
 

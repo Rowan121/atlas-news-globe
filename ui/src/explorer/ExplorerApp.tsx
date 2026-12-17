@@ -272,7 +272,7 @@ export function NewsExplorer({
           </h2>
           <div className="globe-stage">
             <GlobeView
-              mode="story"
+              mode={country || storyExpanded ? 'story' : 'world'}
               geography={hasReach ? 'brand-reach' : snapshot.geography}
               reachYear={survey?.year}
               publishersByCountry={globePublishers}

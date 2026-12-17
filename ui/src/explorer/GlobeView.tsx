@@ -13,7 +13,7 @@ import type {
 import type { FeatureCollection, Geometry } from 'geojson';
 import type { Country, GlobeViewProps } from './types';
 import { flagTheme } from './flag-theme';
-import { countryDisplayName, countryFlag, storyRankLabel } from './country-display';
+import { countryDisplayName, countryFlag, placeNameInSentence, storyRankLabel } from './country-display';
 import { indexRegions, regionalCoverage, type RegionIndex, type RegionBoundaries } from './regional-coverage';
 import {
   buildCountryGrid,
@@ -552,6 +552,8 @@ export function GlobeView(props: GlobeViewProps) {
   const storyRank = tooltip?.state
     ? props.storyStateRanks?.[tooltip.state.code]
     : tooltip && props.storyCountryRanks[tooltip.country.id];
+  const browsing = props.mode === 'world';
+  const storyLabel = storyRank ? storyRankLabel(storyRank, place) : place;
   const width = containerRef.current?.clientWidth ?? 300;
   const height = containerRef.current?.clientHeight ?? 300;
   const tooltipWidth = Math.min(295, width - 16);
@@ -572,7 +574,9 @@ export function GlobeView(props: GlobeViewProps) {
       <div
         ref={containerRef}
         className="atlas-globe-canvas"
-        aria-label="Interactive world globe. Darker shading within a selected country shows more articles from local outlets covering this story. Hover to see the story’s local rank. Drag to rotate, scroll or pinch to zoom, and select a country to browse its stories."
+        aria-label={browsing
+          ? 'Interactive world globe. Drag to rotate, scroll or pinch to zoom, and select a country to see its most read stories.'
+          : 'Interactive world globe. Darker shading within a selected country shows more articles from local outlets covering this story. Hover to see the story’s local rank. Drag to rotate, scroll or pinch to zoom, and select a country to browse its stories.'}
       />
       {!ready && !failed && (
         <div className="atlas-globe-status" role="status">
@@ -591,9 +595,9 @@ export function GlobeView(props: GlobeViewProps) {
         >
           <strong className="atlas-hover-country">
             <span className="country-flag" aria-hidden="true">{countryFlag(tooltip.country.id)}</span>
-            <span>{storyRank ? storyRankLabel(storyRank, place) : place}</span>
+            <span>{browsing ? `See most read in ${placeNameInSentence(tooltip.country.name)}` : storyLabel}</span>
           </strong>
-          {!storyRank && <small className="atlas-hover-empty">This story is unranked here.</small>}
+          {!browsing && !storyRank && <small className="atlas-hover-empty">This story is unranked here.</small>}
         </div>
       )}
     </div>
